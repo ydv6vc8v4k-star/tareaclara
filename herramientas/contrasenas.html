@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Generador de contraseñas seguras online | Tarea Clara</title>
+  <meta name="description" content="Genera contraseñas seguras y aleatorias gratis. Elige la longitud y los caracteres para crear claves difíciles de adivinar.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/contrasenas.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Generador de contraseñas</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Generador de contraseñas seguras</h1>
+        <p>
+          Crea contraseñas aleatorias para proteger tus cuentas.
+          Personaliza su longitud y los caracteres que quieres incluir.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Genera tu contraseña</h2>
+          <p>Configura las opciones y crea una contraseña nueva.</p>
+        </div>
+
+        <div class="tool-form">
+
+          <div class="form-group">
+            <label for="password-length">
+              Longitud de la contraseña:
+              <strong id="password-length-value">16</strong>
+            </label>
+
+            <input
+              type="range"
+              id="password-length"
+              min="8"
+              max="64"
+              value="16"
+              step="1"
+            >
+          </div>
+
+          <div class="password-options">
+            <label>
+              <input type="checkbox" id="include-uppercase" checked>
+              Letras mayúsculas (A-Z)
+            </label>
+
+            <label>
+              <input type="checkbox" id="include-lowercase" checked>
+              Letras minúsculas (a-z)
+            </label>
+
+            <label>
+              <input type="checkbox" id="include-numbers" checked>
+              Números (0-9)
+            </label>
+
+            <label>
+              <input type="checkbox" id="include-symbols" checked>
+              Símbolos (!@#$...)
+            </label>
+
+            <label>
+              <input type="checkbox" id="exclude-similar">
+              Excluir caracteres similares (O, 0, l, 1)
+            </label>
+          </div>
+
+          <button type="button" id="generate-password" class="btn btn-primary">
+            Generar contraseña
+          </button>
+
+          <div class="form-group">
+            <label for="generated-password">Tu contraseña</label>
+
+            <div class="password-output">
+              <input
+                type="text"
+                id="generated-password"
+                readonly
+                placeholder="Tu contraseña aparecerá aquí"
+                autocomplete="off"
+                spellcheck="false"
+              >
+
+              <button type="button" id="copy-password" class="btn btn-secondary">
+                Copiar
+              </button>
+            </div>
+          </div>
+
+          <div class="password-strength">
+            <span>Seguridad estimada</span>
+            <strong id="password-strength-label">Sin generar</strong>
+          </div>
+
+          <p id="password-feedback" aria-live="polite">
+            Genera una contraseña para ver su nivel de seguridad.
+          </p>
+
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Cómo crear una contraseña segura?</h2>
+
+        <p>
+          Una contraseña segura ayuda a proteger tus cuentas personales,
+          información privada y servicios online. Es importante utilizar
+          claves difíciles de adivinar y diferentes para cada servicio.
+        </p>
+
+        <h3>Consejos para proteger tus cuentas</h3>
+
+        <ul>
+          <li>Utiliza contraseñas de al menos 12 caracteres.</li>
+          <li>Combina letras mayúsculas y minúsculas.</li>
+          <li>Incluye números y símbolos.</li>
+          <li>No utilices nombres, fechas de nacimiento o datos personales.</li>
+          <li>No reutilices la misma contraseña en diferentes páginas.</li>
+          <li>Utiliza un gestor de contraseñas para guardarlas de forma segura.</li>
+          <li>Activa la autenticación en dos pasos cuando esté disponible.</li>
+        </ul>
+
+        <h3>¿Es seguro generar contraseñas online?</h3>
+
+        <p>
+          Este generador utiliza el sistema criptográfico del navegador
+          para crear contraseñas aleatorias. La generación se realiza
+          directamente en tu dispositivo y no necesita enviar la contraseña
+          a un servidor.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="contador-texto.html">Contador de palabras</a>
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="regla-de-tres.html">Regla de tres</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/contrasenas.js"></script>
+
+</body>
+</html>
