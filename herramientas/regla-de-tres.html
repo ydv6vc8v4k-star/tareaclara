@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculadora de regla de tres online | Tarea Clara</title>
+  <meta name="description" content="Resuelve reglas de tres simples directas e inversas con esta calculadora gratuita. Introduce tres valores y descubre el resultado paso a paso.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/regla-de-tres.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Regla de tres</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Calculadora de regla de tres</h1>
+        <p>
+          Resuelve reglas de tres simples de forma rápida.
+          Selecciona si la proporción es directa o inversa,
+          introduce los tres valores conocidos y calcula el resultado.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Introduce los valores</h2>
+          <p>Completa las tres casillas conocidas para calcular la cuarta.</p>
+        </div>
+
+        <form id="rule-form" class="tool-form">
+
+          <div class="form-group">
+            <label for="rule-type">Tipo de proporción</label>
+            <select id="rule-type" required>
+              <option value="direct">Regla de tres directa</option>
+              <option value="inverse">Regla de tres inversa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="value-a">Primer valor (A)</label>
+            <input type="number" id="value-a" placeholder="Ej. 4" step="any" required>
+          </div>
+
+          <div class="form-group">
+            <label for="value-b">Segundo valor (B)</label>
+            <input type="number" id="value-b" placeholder="Ej. 8" step="any" required>
+          </div>
+
+          <div class="form-group">
+            <label for="value-c">Tercer valor (C)</label>
+            <input type="number" id="value-c" placeholder="Ej. 6" step="any" required>
+          </div>
+
+          <div class="formula-box">
+            <strong>Proporción:</strong>
+            <p>A corresponde a B</p>
+            <p>C corresponde a X</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Calcular resultado
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+            Limpiar
+          </button>
+        </form>
+
+        <div id="rule-result" class="result-box" aria-live="polite" hidden>
+          <h3>Resultado</h3>
+
+          <div class="result-main">
+            <span>El valor de X es</span>
+            <strong id="rule-answer">0</strong>
+          </div>
+
+          <div class="result-details">
+            <div>
+              <span>Tipo de regla</span>
+              <strong id="rule-answer-type">Directa</strong>
+            </div>
+
+            <div>
+              <span>Operación</span>
+              <strong id="rule-operation">—</strong>
+            </div>
+          </div>
+
+          <button type="button" id="copy-rule-result" class="btn btn-secondary">
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Qué es una regla de tres?</h2>
+
+        <p>
+          La regla de tres es un procedimiento matemático que permite
+          calcular un valor desconocido cuando conocemos otros tres valores
+          relacionados entre sí.
+        </p>
+
+        <h3>Regla de tres directa</h3>
+
+        <p>
+          Se utiliza cuando las dos cantidades aumentan o disminuyen
+          proporcionalmente. Por ejemplo, si comprar más unidades
+          implica pagar más dinero.
+        </p>
+
+        <div class="formula-box">
+          <strong>Fórmula:</strong>
+          <p>X = (B × C) ÷ A</p>
+        </div>
+
+        <h3>Regla de tres inversa</h3>
+
+        <p>
+          Se utiliza cuando una cantidad aumenta mientras la otra disminuye.
+          Por ejemplo, si más trabajadores realizan el mismo trabajo,
+          normalmente tardarán menos tiempo.
+        </p>
+
+        <div class="formula-box">
+          <strong>Fórmula:</strong>
+          <p>X = (A × B) ÷ C</p>
+        </div>
+
+        <h3>Ejemplo de regla de tres directa</h3>
+
+        <p>
+          Si 4 cuadernos cuestan 8 €, ¿cuánto costarán 6 cuadernos?
+          El resultado es 12 €.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="descuentos.html">Calculadora de descuentos</a>
+          <a href="iva.html">Calculadora de IVA</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/regla-de-tres.js"></script>
+
+</body>
+</html>
