@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contador de palabras y caracteres online | Tarea Clara</title>
+  <meta name="description" content="Cuenta palabras, caracteres, frases y párrafos de cualquier texto. Calcula también el tiempo estimado de lectura gratis y al instante.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/contador-texto.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Contador de texto</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Contador de palabras y caracteres</h1>
+        <p>
+          Cuenta las palabras, caracteres, frases y párrafos de cualquier texto.
+          También podrás conocer cuánto tardarías en leerlo.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Analiza tu texto</h2>
+          <p>Escribe o pega el contenido para obtener las estadísticas automáticamente.</p>
+        </div>
+
+        <div class="tool-form">
+          <div class="form-group">
+            <label for="text-input">Tu texto</label>
+            <textarea
+              id="text-input"
+              rows="10"
+              placeholder="Escribe o pega aquí tu texto..."
+              aria-label="Texto que quieres analizar"
+            ></textarea>
+          </div>
+
+          <button type="button" id="clear-text" class="btn btn-secondary">
+            Borrar texto
+          </button>
+
+          <div class="result-box" id="text-results">
+            <h3>Estadísticas del texto</h3>
+
+            <div class="result-details">
+              <div>
+                <span>Palabras</span>
+                <strong id="word-count">0</strong>
+              </div>
+
+              <div>
+                <span>Caracteres con espacios</span>
+                <strong id="char-count">0</strong>
+              </div>
+
+              <div>
+                <span>Caracteres sin espacios</span>
+                <strong id="char-no-spaces">0</strong>
+              </div>
+
+              <div>
+                <span>Frases</span>
+                <strong id="sentence-count">0</strong>
+              </div>
+
+              <div>
+                <span>Párrafos</span>
+                <strong id="paragraph-count">0</strong>
+              </div>
+
+              <div>
+                <span>Tiempo de lectura</span>
+                <strong id="reading-time">0 min</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Para qué sirve un contador de palabras?</h2>
+
+        <p>
+          Un contador de palabras permite conocer la extensión de un texto
+          de forma rápida. Es especialmente útil para estudiantes, redactores,
+          profesionales y cualquier persona que necesite cumplir un límite
+          de palabras o caracteres.
+        </p>
+
+        <h3>¿Qué puedes calcular?</h3>
+
+        <ul>
+          <li><strong>Palabras:</strong> número total de palabras del texto.</li>
+          <li><strong>Caracteres:</strong> letras, números, signos y espacios.</li>
+          <li><strong>Caracteres sin espacios:</strong> extensión sin contar espacios en blanco.</li>
+          <li><strong>Frases:</strong> cantidad aproximada de oraciones.</li>
+          <li><strong>Párrafos:</strong> bloques de texto separados por líneas en blanco.</li>
+          <li><strong>Tiempo de lectura:</strong> estimación basada en una velocidad media de lectura.</li>
+        </ul>
+
+        <h3>¿Cómo se calcula el tiempo de lectura?</h3>
+
+        <p>
+          La herramienta utiliza una velocidad orientativa de 200 palabras
+          por minuto. El tiempo real puede variar según la persona y la
+          dificultad del contenido.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="regla-de-tres.html">Regla de tres</a>
+          <a href="contrasenas.html">Generador de contraseñas</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/contador-texto.js"></script>
+
+</body>
+</html>
