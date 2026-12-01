@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculadora de descuentos online gratis | Tarea Clara</title>
+  <meta name="description" content="Calcula descuentos fácilmente. Descubre cuánto ahorras y cuál es el precio final de cualquier producto con nuestra calculadora gratuita.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/descuentos.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Calculadora de descuentos</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Calculadora de descuentos</h1>
+        <p>
+          Calcula cuánto cuesta un producto después de aplicar un descuento.
+          Descubre cuánto dinero ahorras en tus compras de forma rápida y sencilla.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Calcula el precio final</h2>
+          <p>Introduce el precio original y el porcentaje de descuento.</p>
+        </div>
+
+        <form id="discount-form" class="tool-form">
+
+          <div class="form-group">
+            <label for="original-price">Precio original (€)</label>
+            <input
+              type="number"
+              id="original-price"
+              placeholder="Ej. 120"
+              min="0"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="discount-percent">Descuento (%)</label>
+            <input
+              type="number"
+              id="discount-percent"
+              placeholder="Ej. 25"
+              min="0"
+              max="100"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Calcular descuento
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+            Limpiar
+          </button>
+        </form>
+
+        <div id="discount-result" class="result-box" aria-live="polite" hidden>
+          <h3>Resultado</h3>
+
+          <div class="result-main">
+            <span>Precio final</span>
+            <strong id="final-price">0,00 €</strong>
+          </div>
+
+          <div class="result-details">
+            <div>
+              <span>Precio original</span>
+              <strong id="result-original">0,00 €</strong>
+            </div>
+
+            <div>
+              <span>Descuento aplicado</span>
+              <strong id="result-discount">0 %</strong>
+            </div>
+
+            <div>
+              <span>Dinero ahorrado</span>
+              <strong id="money-saved">0,00 €</strong>
+            </div>
+          </div>
+
+          <button type="button" id="copy-discount-result" class="btn btn-secondary">
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Cómo se calcula un descuento?</h2>
+
+        <p>
+          Para calcular un descuento, primero se obtiene el porcentaje que
+          se rebaja del precio original. Después, se resta esa cantidad al
+          precio inicial para conocer cuánto tendrás que pagar.
+        </p>
+
+        <div class="formula-box">
+          <strong>Fórmula:</strong>
+          <p>Descuento = Precio original × (Porcentaje ÷ 100)</p>
+          <p>Precio final = Precio original − Descuento</p>
+        </div>
+
+        <h3>Ejemplo práctico</h3>
+
+        <p>
+          Imagina que quieres comprar unas zapatillas que cuestan 80 € y
+          tienen un descuento del 25 %.
+        </p>
+
+        <ul>
+          <li>Precio original: 80 €.</li>
+          <li>Descuento: 25 %.</li>
+          <li>Dinero que ahorras: 20 €.</li>
+          <li>Precio final: 60 €.</li>
+        </ul>
+
+        <p>
+          Con esta calculadora puedes realizar la operación automáticamente
+          sin necesidad de hacer las cuentas a mano.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="iva.html">Calculadora de IVA</a>
+          <a href="regla-de-tres.html">Regla de tres</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/descuentos.js"></script>
+
+</body>
+</html>
