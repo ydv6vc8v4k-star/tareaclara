@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculadora de edad exacta online | Tarea Clara</title>
+  <meta name="description" content="Calcula tu edad exacta en años, meses y días. Descubre cuántos días has vivido y cuánto falta para tu próximo cumpleaños.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/edad.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Calculadora de edad</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Calculadora de edad exacta</h1>
+        <p>
+          Descubre cuántos años, meses y días tienes.
+          También podrás calcular cuántos días has vivido y cuánto
+          falta para tu próximo cumpleaños.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Calcula tu edad</h2>
+          <p>Introduce tu fecha de nacimiento para obtener el resultado.</p>
+        </div>
+
+        <form id="age-form" class="tool-form">
+
+          <div class="form-group">
+            <label for="birth-date">Fecha de nacimiento</label>
+            <input
+              type="date"
+              id="birth-date"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Calcular edad
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+            Limpiar
+          </button>
+        </form>
+
+        <div id="age-result" class="result-box" aria-live="polite" hidden>
+          <h3>Tu resultado</h3>
+
+          <div class="result-main">
+            <span>Tu edad exacta</span>
+            <strong id="exact-age">0 años</strong>
+          </div>
+
+          <div class="result-details">
+            <div>
+              <span>Años</span>
+              <strong id="age-years">0</strong>
+            </div>
+
+            <div>
+              <span>Meses</span>
+              <strong id="age-months">0</strong>
+            </div>
+
+            <div>
+              <span>Días</span>
+              <strong id="age-days">0</strong>
+            </div>
+
+            <div>
+              <span>Días vividos</span>
+              <strong id="total-days">0</strong>
+            </div>
+
+            <div>
+              <span>Próximo cumpleaños</span>
+              <strong id="next-birthday">—</strong>
+            </div>
+
+            <div>
+              <span>Días restantes</span>
+              <strong id="days-until-birthday">0</strong>
+            </div>
+          </div>
+
+          <button type="button" id="copy-age-result" class="btn btn-secondary">
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Cómo se calcula la edad exacta?</h2>
+
+        <p>
+          La edad se calcula comparando la fecha de nacimiento con la fecha
+          actual. El resultado tiene en cuenta los años, los meses y los días
+          transcurridos, incluidos los años bisiestos.
+        </p>
+
+        <h3>¿Qué información proporciona?</h3>
+
+        <ul>
+          <li>Edad actual expresada en años, meses y días.</li>
+          <li>Número total de días vividos.</li>
+          <li>Fecha del próximo cumpleaños.</li>
+          <li>Días que faltan para cumplir años.</li>
+        </ul>
+
+        <h3>¿Qué ocurre si has nacido el 29 de febrero?</h3>
+
+        <p>
+          En los años que no son bisiestos, esta calculadora considera
+          el 28 de febrero como fecha de cumpleaños para realizar
+          la estimación.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="dias-entre-fechas.html">Días entre fechas</a>
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="contador-texto.html">Contador de palabras</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/edad.js"></script>
+
+</body>
+</html>
