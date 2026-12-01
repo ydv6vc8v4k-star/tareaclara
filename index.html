@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tarea Clara | Herramientas online gratuitas</title>
+  <meta name="description" content="Utiliza herramientas online gratuitas para calcular porcentajes, descuentos, IVA, convertir unidades y mucho más.">
+  <meta name="theme-color" content="#101827">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">T</span>
+        <span>Tarea<span class="logo-highlight">Clara</span></span>
+      </a>
+
+      <nav class="navigation">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#guias">Guías</a>
+      </nav>
+
+      <a href="#herramientas" class="nav-button">Explorar herramientas</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SIMPLIFICA TU DÍA A DÍA</span>
+
+        <h1>Todo lo que necesitas.<br>
+          <span>Más fácil y rápido.</span>
+        </h1>
+
+        <p>
+          Herramientas online gratuitas para calcular, convertir,
+          crear y resolver tus tareas cotidianas.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#herramientas" class="primary-button">Descubrir herramientas →</a>
+          <a href="#guias" class="secondary-button">Ver guías</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>15+</strong>
+            <span>Herramientas</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Gratis</span>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <span>Disponible</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card visual-card-main">
+          <div class="visual-top">
+            <span class="status-dot"></span>
+            <span>Calculadora de descuentos</span>
+          </div>
+          <span class="visual-label">Precio final</span>
+          <strong class="visual-price">75,00 €</strong>
+          <div class="visual-discount">
+            <span>Descuento aplicado</span>
+            <strong>-25%</strong>
+          </div>
+          <div class="visual-progress">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="floating-card floating-one">
+          <span>✓</span> Rápido y sencillo
+        </div>
+
+        <div class="floating-card floating-two">
+          <span>✦</span> Siempre gratuito
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section container">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="¿Qué necesitas hacer? Busca una herramienta..."
+          aria-label="Buscar herramientas"
+        >
+        <span class="search-shortcut">BUSCAR</span>
+      </div>
+    </section>
+
+    <section class="section container" id="herramientas">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NUESTRAS UTILIDADES</span>
+          <h2>Herramientas populares</h2>
+          <p>Soluciones prácticas para tus tareas de cada día.</p>
+        </div>
+        <a href="#categorias" class="text-link">Ver categorías →</a>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+
+        <a href="herramientas/porcentajes.html" class="tool-card" data-search="porcentaje calculadora matematicas">
+          <div class="tool-icon purple">%</div>
+          <h3>Calculadora de porcentajes</h3>
+          <p>Calcula porcentajes de forma rápida y sencilla.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/descuentos.html" class="tool-card" data-search="descuentos rebajas precio">
+          <div class="tool-icon orange">%</div>
+          <h3>Calculadora de descuentos</h3>
+          <p>Descubre cuánto pagarás después de una rebaja.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/iva.html" class="tool-card" data-search="iva impuestos calculadora">
+          <div class="tool-icon blue">€</div>
+          <h3>Calculadora de IVA</h3>
+          <p>Añade o elimina el IVA de cualquier cantidad.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/regla-de-tres.html" class="tool-card" data-search="regla de tres proporcionalidad">
+          <div class="tool-icon green">÷</div>
+          <h3>Regla de tres</h3>
+          <p>Resuelve operaciones de proporcionalidad.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/contador-texto.html" class="tool-card" data-search="contador palabras caracteres texto">
+          <div class="tool-icon pink">Aa</div>
+          <h3>Contador de texto</h3>
+          <p>Cuenta palabras, caracteres y frases.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/contrasenas.html" class="tool-card" data-search="generador contraseñas seguridad">
+          <div class="tool-icon yellow">✳</div>
+          <h3>Generador de contraseñas</h3>
+          <p>Crea contraseñas seguras y personalizadas.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/edad.html" class="tool-card" data-search="calculadora edad nacimiento">
+          <div class="tool-icon blue">◷</div>
+          <h3>Calculadora de edad</h3>
+          <p>Calcula tu edad exacta en años, meses y días.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+        <a href="herramientas/dias-entre-fechas.html" class="tool-card" data-search="dias fechas calendario tiempo">
+          <div class="tool-icon orange">▦</div>
+          <h3>Días entre fechas</h3>
+          <p>Calcula cuántos días hay entre dos fechas.</p>
+          <span class="tool-link">Utilizar herramienta →</span>
+        </a>
+
+      </div>
+      <p class="empty-message" id="emptyMessage" hidden>No hemos encontrado herramientas con esa búsqueda.</p>
+    </section>
+
+    <section class="categories-section" id="categorias">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ENCUENTRA LO QUE BUSCAS</span>
+            <h2>Explora por categorías</h2>
+            <p>Todo organizado para que encuentres lo que necesitas.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <a href="#herramientas" class="category-card">
+            <span>🧮</span>
+            <div><h3>Calculadoras</h3><p>Operaciones y cálculos</p></div>
+            <b>→</b>
+          </a>
+          <a href="#herramientas" class="category-card">
+            <span>🔄</span>
+            <div><h3>Conversores</h3><p>Transforma formatos y unidades</p></div>
+            <b>→</b>
+          </a>
+          <a href="#herramientas" class="category-card">
+            <span>✨</span>
+            <div><h3>Generadores</h3><p>Crea contenido fácilmente</p></div>
+            <b>→</b>
+          </a>
+          <a href="#guias" class="category-card">
+            <span>📚</span>
+            <div><h3>Guías y tutoriales</h3><p>Aprende paso a paso</p></div>
+            <b>→</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="guias">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">APRENDE ALGO NUEVO</span>
+          <h2>Guías prácticas</h2>
+          <p>Consejos y tutoriales para resolver problemas cotidianos.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <a href="guias/liberar-espacio-windows.html" class="guide-card">
+          <div class="guide-image guide-windows">WINDOWS</div>
+          <div class="guide-content">
+            <span>TECNOLOGÍA</span>
+            <h3>Cómo liberar espacio en Windows</h3>
+            <p>Aprende a recuperar espacio en tu ordenador paso a paso.</p>
+            <b>Leer guía →</b>
+          </div>
+        </a>
+
+        <a href="guias/contrasenas-seguras.html" class="guide-card">
+          <div class="guide-image guide-security">SEGURIDAD</div>
+          <div class="guide-content">
+            <span>SEGURIDAD</span>
+            <h3>Cómo crear contraseñas seguras</h3>
+            <p>Protege tus cuentas con contraseñas difíciles de adivinar.</p>
+            <b>Leer guía →</b>
+          </div>
+        </a>
+
+        <a href="guias/comprimir-imagenes.html" class="guide-card">
+          <div class="guide-image guide-images">IMÁGENES</div>
+          <div class="guide-content">
+            <span>PRODUCTIVIDAD</span>
+            <h3>Cómo comprimir imágenes fácilmente</h3>
+            <p>Reduce el tamaño de tus imágenes sin complicaciones.</p>
+            <b>Leer guía →</b>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="final-cta container">
+      <div>
+        <span class="eyebrow">MENOS COMPLICACIONES</span>
+        <h2>Hazlo fácil. Hazlo con Tarea Clara.</h2>
+        <p>Encuentra herramientas útiles y resuelve tus tareas en pocos segundos.</p>
+      </div>
+      <a href="#herramientas" class="primary-button">Empezar ahora →</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo-icon">T</span>
+          <span>Tarea<span class="logo-highlight">Clara</span></span>
+        </a>
+        <p>Herramientas sencillas para hacer tu día a día más fácil.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <strong>Explorar</strong>
+          <a href="#herramientas">Herramientas</a>
+          <a href="#categorias">Categorías</a>
+          <a href="#guias">Guías</a>
+        </div>
+        <div>
+          <strong>Información</strong>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="aviso-legal.html">Aviso legal</a>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> Tarea Clara. Todos los derechos reservados.</span>
+      <span>Hecho para simplificar tu día.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
