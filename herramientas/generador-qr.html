@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crea códigos QR gratis a partir de enlaces o textos. Genera y descarga tu código QR fácilmente.">
+  <meta name="robots" content="index, follow">
+  <title>Generador de códigos QR gratis | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/generador-qr.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> / <a href="../index.html#herramientas">Herramientas</a> / Generador QR
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Generador de códigos QR</h1>
+      <p>Crea códigos QR en segundos a partir de cualquier enlace o texto y descárgalos gratis.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="qr-form">
+        <div class="form-group">
+          <label for="qr-content">Texto o enlace</label>
+          <textarea id="qr-content" rows="4" maxlength="2000" placeholder="Escribe aquí un enlace o cualquier texto..." required></textarea>
+          <small>Máximo 2.000 caracteres.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="qr-size">Tamaño del código QR</label>
+          <select id="qr-size">
+            <option value="200">Pequeño (200 × 200)</option>
+            <option value="300" selected>Mediano (300 × 300)</option>
+            <option value="500">Grande (500 × 500)</option>
+          </select>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Generar código QR</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="qr-result" class="qr-result" hidden>
+        <h2>Tu código QR</h2>
+        <div id="qr-output" class="qr-output"></div>
+        <button type="button" id="qr-download" class="btn btn-primary">Descargar PNG</button>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Cómo crear un código QR?</h2>
+      <ol>
+        <li>Escribe el texto o pega el enlace que quieras compartir.</li>
+        <li>Selecciona el tamaño del código QR.</li>
+        <li>Pulsa en «Generar código QR».</li>
+        <li>Descarga la imagen y compártela o imprímela.</li>
+      </ol>
+      <p>El código QR puede utilizarse para compartir páginas web, textos y otros contenidos de forma rápida.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="contrasenas.html">Generador de contraseñas</a>
+        <a href="contador-texto.html">Contador de texto</a>
+        <a href="dias-entre-fechas.html">Días entre fechas</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../assets/js/generador-qr.js"></script>
+</body>
+</html>
