@@ -30,7 +30,7 @@ body {
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -330,7 +330,7 @@ button, input {
 
 .floating-one {
   top: 25px;
-  right: -5px;
+  right: 0;
 }
 
 .floating-two {
@@ -746,7 +746,7 @@ button, input {
     order: 3;
     width: 100%;
     justify-content: space-between;
-    overflow-x: auto;
+    flex-wrap: wrap;
     padding: 8px 0 2px;
   }
 
@@ -790,10 +790,6 @@ button, input {
 
   .visual-card {
     max-width: 330px;
-  }
-
-  .floating-one {
-    right: 0;
   }
 
   .floating-two {
@@ -916,8 +912,14 @@ button, input {
 }
 
 @media (max-width: 390px) {
-  .tool-grid {
+  .tool-grid,
+  .category-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 16px 22px;
   }
 
   .tool-card {
@@ -957,6 +959,8 @@ button, input {
   right: 24px;
   z-index: 9999;
   max-width: 760px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   margin: 0 auto;
   padding: 24px;
   background: #111827;
@@ -1072,8 +1076,7 @@ button, input {
     right: 12px;
     padding: 18px;
     border-radius: 14px;
-    max-height: 85vh;
-    overflow-y: auto;
+    max-height: calc(100dvh - 24px);
   }
 
   .cookie-banner-content h2 {

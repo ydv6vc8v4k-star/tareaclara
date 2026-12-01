@@ -82,10 +82,16 @@
 .calculator-fields label {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 9px;
   color: #dce5ef;
   font-size: 13px;
   font-weight: 600;
+}
+
+.tool-page :is(input, select, textarea, img, canvas, svg),
+.tool-page .tool-card > * {
+  max-width: 100%;
 }
 
 .calculator-fields input {

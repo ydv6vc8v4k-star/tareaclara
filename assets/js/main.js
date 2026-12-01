@@ -231,19 +231,38 @@ document.addEventListener("DOMContentLoaded", () => {
   // BANNER DE COOKIES
   // ==========================================
 
+  let cookieBannerTrigger;
+
   function closeCookieBanner() {
 
     const banner = document.getElementById("cookieBanner");
 
-    if (banner) {
-      banner.remove();
+    if (!banner) return;
+
+    const hadFocus = banner.contains(document.activeElement);
+    banner.remove();
+
+    if (hadFocus) {
+      const focusTarget = cookieBannerTrigger || document.querySelector("main h1");
+
+      if (focusTarget) {
+        if (!cookieBannerTrigger) focusTarget.tabIndex = -1;
+        focusTarget.focus();
+      }
     }
+
+    cookieBannerTrigger = null;
 
   }
 
-  function showCookieBanner() {
+  function showCookieBanner(trigger = null) {
 
-    closeCookieBanner();
+    const existingTitle = document.getElementById("cookieBannerTitle");
+    if (trigger) cookieBannerTrigger = trigger;
+    if (existingTitle) {
+      existingTitle.focus();
+      return;
+    }
 
     const banner = document.createElement("section");
 
@@ -251,12 +270,12 @@ document.addEventListener("DOMContentLoaded", () => {
     banner.className = "cookie-banner";
 
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Preferencias de cookies");
+    banner.setAttribute("aria-labelledby", "cookieBannerTitle");
 
     banner.innerHTML = `
       <div class="cookie-banner-content">
 
-        <h2>Tu privacidad es importante</h2>
+        <h2 id="cookieBannerTitle" tabindex="-1">Tu privacidad es importante</h2>
 
         <p>
           Utilizamos tecnologías necesarias para el funcionamiento
@@ -287,7 +306,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </button>
 
           <button type="button" id="configureCookies"
-            class="cookie-button">
+            class="cookie-button" aria-expanded="false"
+            aria-controls="cookiePreferences">
             Configurar
           </button>
 
@@ -317,12 +337,14 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    document.body.appendChild(banner);
+    document.body.prepend(banner);
 
     const previousConsent = getConsent();
+    const analyticsCookies = banner.querySelector("#analyticsCookies");
+    const configureCookies = banner.querySelector("#configureCookies");
+    const preferences = banner.querySelector("#cookiePreferences");
 
-    document.getElementById("analyticsCookies").checked =
-      previousConsent?.analytics === true;
+    analyticsCookies.checked = previousConsent?.analytics === true;
 
     document.getElementById("acceptCookies")
       .addEventListener("click", () => {
@@ -334,25 +356,23 @@ document.addEventListener("DOMContentLoaded", () => {
         saveConsent(false);
       });
 
-    document.getElementById("configureCookies")
-      .addEventListener("click", () => {
-
-        const preferences =
-          document.getElementById("cookiePreferences");
-
-        preferences.hidden = !preferences.hidden;
-
-      });
+    configureCookies.addEventListener("click", () => {
+      const expanded = preferences.hidden;
+      preferences.hidden = !expanded;
+      configureCookies.setAttribute("aria-expanded", String(expanded));
+      (expanded ? analyticsCookies : configureCookies).focus();
+    });
 
     document.getElementById("saveCookiePreferences")
       .addEventListener("click", () => {
 
-        const analytics =
-          document.getElementById("analyticsCookies").checked;
-
-        saveConsent(analytics);
+        saveConsent(analyticsCookies.checked);
 
       });
+
+    if (trigger) {
+      banner.querySelector("#cookieBannerTitle").focus();
+    }
 
   }
 
@@ -371,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
   cookieSettings.className = "cookie-settings-link";
   cookieSettings.textContent = "Configurar cookies";
 
-  cookieSettings.addEventListener("click", showCookieBanner);
+  cookieSettings.addEventListener("click", () => showCookieBanner(cookieSettings));
 
   if (footerLinks) {
     footerLinks.appendChild(cookieSettings);
