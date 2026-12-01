@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprime imágenes gratis y reduce su tamaño sin subirlas a ningún servidor. Ajusta la calidad y descarga tus imágenes optimizadas.">
+  <meta name="robots" content="index, follow">
+  <title>Compresor de imágenes online gratis | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/comprimir-imagenes.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> /
+      <a href="../index.html#herramientas">Herramientas</a> /
+      Compresor de imágenes
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Compresor de imágenes online</h1>
+      <p>Reduce el peso de tus imágenes ajustando su calidad y descárgalas optimizadas en segundos.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="image-compressor-form">
+        <div class="form-group">
+          <label for="image-file">Selecciona una imagen</label>
+          <input
+            type="file"
+            id="image-file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+          >
+          <small>Formatos admitidos: JPG, PNG y WebP. Tamaño máximo: 15 MB.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="image-quality">Calidad de compresión: <span id="quality-value">75</span>%</label>
+          <input
+            type="range"
+            id="image-quality"
+            min="10"
+            max="100"
+            value="75"
+            step="5"
+          >
+          <small>Una calidad menor suele generar archivos más pequeños.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="image-format">Formato de salida</label>
+          <select id="image-format">
+            <option value="image/webp">WebP (recomendado)</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+          <small>La compresión PNG no permite ajustar la calidad como JPG o WebP.</small>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Comprimir imagen</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="image-compressor-result" class="tool-result" hidden aria-live="polite">
+        <h2>Imagen optimizada</h2>
+
+        <div class="image-compressor-preview">
+          <img id="compressed-image-preview" alt="Vista previa de la imagen comprimida">
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Tamaño original</span>
+            <strong id="original-image-size">0 KB</strong>
+          </div>
+          <div class="result-item">
+            <span>Tamaño comprimido</span>
+            <strong id="compressed-image-size">0 KB</strong>
+          </div>
+          <div class="result-item">
+            <span>Reducción</span>
+            <strong id="image-reduction">0%</strong>
+          </div>
+        </div>
+
+        <p id="image-compressor-message"></p>
+
+        <button type="button" id="download-compressed-image" class="btn btn-primary">
+          Descargar imagen
+        </button>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Cómo comprimir una imagen?</h2>
+      <ol>
+        <li>Selecciona una imagen JPG, PNG o WebP.</li>
+        <li>Elige la calidad de compresión.</li>
+        <li>Selecciona el formato de salida.</li>
+        <li>Pulsa en comprimir y descarga el resultado.</li>
+      </ol>
+      <p>El procesamiento se realiza en tu navegador. La imagen no se envía a nuestros servidores.</p>
+      <p>La compresión puede aumentar el tamaño de algunas imágenes, especialmente si ya están optimizadas. Comprueba el resultado antes de utilizarlo.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="generador-qr.html">Generador de códigos QR</a>
+        <a href="contador-texto.html">Contador de texto</a>
+        <a href="conversor-unidades.html">Conversor de unidades</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/comprimir-imagenes.js"></script>
+</body>
+</html>
