@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcula porcentajes online gratis. Descubre cuánto es un porcentaje de cualquier cantidad con nuestra calculadora sencilla.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Calculadora de porcentajes online gratis | Tarea Clara</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">T</span>
+        <span>Tarea<span class="logo-highlight">Clara</span></span>
+      </a>
+      <nav class="navigation">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas" class="active">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+      <a href="../index.html#herramientas" class="nav-button">Todas las herramientas</a>
+    </div>
+  </header>
+
+  <main class="tool-page container">
+    <div class="breadcrumbs">
+      <a href="../index.html">Inicio</a> / 
+      <a href="../index.html#herramientas">Herramientas</a> / 
+      <span>Porcentajes</span>
+    </div>
+
+    <section class="tool-intro">
+      <span class="eyebrow">CALCULADORA ONLINE GRATUITA</span>
+      <h1>Calculadora de <span>porcentajes</span></h1>
+      <p>Calcula porcentajes de cualquier cantidad en segundos. Introduce los valores y obtén el resultado al instante.</p>
+    </section>
+
+    <section class="calculator-card">
+      <h2>¿Cuánto es un porcentaje de una cantidad?</h2>
+      <p class="calculator-description">Introduce los datos para realizar el cálculo.</p>
+
+      <div class="calculator-fields">
+        <label>
+          Porcentaje (%)
+          <input type="number" id="percentage" placeholder="Ej. 25" step="any">
+        </label>
+        <label>
+          Cantidad
+          <input type="number" id="amount" placeholder="Ej. 200" step="any">
+        </label>
+      </div>
+
+      <button class="primary-button calculate-button" id="calculate">Calcular porcentaje</button>
+
+      <div class="result-box" id="resultBox" aria-live="polite" hidden>
+        <span>Resultado</span>
+        <strong id="result">0</strong>
+        <p id="operation"></p>
+        <button class="copy-button" id="copyResult">Copiar resultado</button>
+      </div>
+
+      <p class="error-message" id="errorMessage" role="alert" hidden></p>
+    </section>
+
+    <section class="calculator-card secondary-calculator">
+      <h2>¿Qué porcentaje representa una cantidad?</h2>
+      <p class="calculator-description">Calcula qué porcentaje representa una cantidad respecto a otra.</p>
+
+      <div class="calculator-fields">
+        <label>
+          Cantidad parcial
+          <input type="number" id="part" placeholder="Ej. 50" step="any">
+        </label>
+        <label>
+          Cantidad total
+          <input type="number" id="total" placeholder="Ej. 200" step="any">
+        </label>
+      </div>
+
+      <button class="primary-button calculate-button" id="calculateRatio">Calcular proporción</button>
+
+      <div class="result-box" id="ratioResultBox" aria-live="polite" hidden>
+        <span>Porcentaje</span>
+        <strong id="ratioResult">0%</strong>
+        <button class="copy-button" id="copyRatio">Copiar resultado</button>
+      </div>
+
+      <p class="error-message" id="ratioError" role="alert" hidden></p>
+    </section>
+
+    <section class="info-content">
+      <h2>¿Cómo se calcula un porcentaje?</h2>
+      <p>Un porcentaje representa una parte de cada cien. Se utiliza habitualmente para calcular descuentos, impuestos, proporciones y variaciones de cantidades.</p>
+
+      <h3>Fórmula para calcular un porcentaje</h3>
+      <div class="formula-box">Resultado = (Porcentaje × Cantidad) ÷ 100</div>
+
+      <h3>Ejemplo práctico</h3>
+      <p>Si quieres saber cuánto es el 25% de 200 euros, multiplica 25 por 200 y divide el resultado entre 100. El resultado es 50 euros.</p>
+
+      <h3>¿Para qué sirve esta calculadora?</h3>
+      <ul>
+        <li>Calcular porcentajes de precios y cantidades.</li>
+        <li>Conocer qué porcentaje representa una cifra.</li>
+        <li>Resolver ejercicios de matemáticas.</li>
+        <li>Calcular proporciones en compras y gastos.</li>
+      </ul>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="related-links">
+        <a href="descuentos.html">Calculadora de descuentos →</a>
+        <a href="iva.html">Calculadora de IVA →</a>
+        <a href="regla-de-tres.html">Regla de tres →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> Tarea Clara.</span>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/porcentajes.js"></script>
+</body>
+</html>
