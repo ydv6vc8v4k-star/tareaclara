@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Eliminar cookies analíticas de esta web
 
-    const paths = ["/tareaclara/", "/tareaclara"];
+   const paths = ["/", "/tareaclara/", "/tareaclara"]
 
     document.cookie.split(";").forEach(cookie => {
 
