@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcula el consumo eléctrico y el coste de tus electrodomésticos según su potencia, horas de uso y precio de la luz. Gratis y online.">
+  <meta name="robots" content="index, follow">
+  <title>Calculadora de consumo eléctrico | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/consumo-electrico.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> /
+      <a href="../index.html#herramientas">Herramientas</a> /
+      Consumo eléctrico
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Calculadora de consumo eléctrico</h1>
+      <p>Descubre cuánta electricidad consume un electrodoméstico y cuánto te cuesta utilizarlo.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="electricity-form">
+        <div class="form-group">
+          <label for="appliance-name">Nombre del aparato (opcional)</label>
+          <input type="text" id="appliance-name" maxlength="60" placeholder="Ej. Aire acondicionado">
+        </div>
+
+        <div class="form-group">
+          <label for="appliance-power">Potencia del aparato (vatios)</label>
+          <input type="number" id="appliance-power" min="0.01" step="any" placeholder="Ej. 1500" required>
+          <small>Consulta la potencia en la etiqueta del aparato.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="daily-hours">Horas de uso al día</label>
+          <input type="number" id="daily-hours" min="0" max="24" step="any" placeholder="Ej. 5" required>
+        </div>
+
+        <div class="form-group">
+          <label for="days-used">Días de uso al mes</label>
+          <input type="number" id="days-used" min="0" max="31" step="any" value="30" required>
+        </div>
+
+        <div class="form-group">
+          <label for="electricity-price">Precio de la electricidad (€/kWh)</label>
+          <input type="number" id="electricity-price" min="0" step="any" value="0.15" required>
+          <small>Introduce el precio de tu tarifa eléctrica.</small>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Calcular consumo</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="electricity-result" class="tool-result" hidden aria-live="polite">
+        <h2>Resultado del cálculo</h2>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Consumo diario</span>
+            <strong id="daily-consumption">0 kWh</strong>
+          </div>
+          <div class="result-item">
+            <span>Consumo mensual</span>
+            <strong id="monthly-consumption">0 kWh</strong>
+          </div>
+          <div class="result-item">
+            <span>Coste diario</span>
+            <strong id="daily-cost">0 €</strong>
+          </div>
+          <div class="result-item">
+            <span>Coste mensual</span>
+            <strong id="monthly-cost">0 €</strong>
+          </div>
+          <div class="result-item">
+            <span>Consumo anual estimado</span>
+            <strong id="annual-consumption">0 kWh</strong>
+          </div>
+          <div class="result-item">
+            <span>Coste anual estimado</span>
+            <strong id="annual-cost">0 €</strong>
+          </div>
+        </div>
+
+        <p id="electricity-description"></p>
+        <button type="button" id="electricity-copy" class="btn btn-secondary">Copiar resultados</button>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Cómo se calcula el consumo eléctrico?</h2>
+      <p>El consumo se obtiene multiplicando la potencia del aparato por sus horas de funcionamiento y dividiendo entre 1.000 para convertir los vatios en kilovatios.</p>
+
+      <p><strong>Fórmula:</strong> Consumo (kWh) = Potencia (W) × Horas de uso ÷ 1.000.</p>
+
+      <p>Después, multiplicamos los kWh consumidos por el precio de la electricidad para estimar el coste.</p>
+
+      <p>Los resultados son orientativos. No incluyen impuestos, potencia contratada, posibles tramos horarios ni otros conceptos de la factura.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="porcentajes.html">Calculadora de porcentajes</a>
+        <a href="descuentos.html">Calculadora de descuentos</a>
+        <a href="conversor-unidades.html">Conversor de unidades</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/consumo-electrico.js"></script>
+</body>
+</html>
