@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculadora de IVA online gratis | Tarea Clara</title>
+  <meta name="description" content="Calcula el IVA del 21 %, 10 % y 4 %. Añade o quita el IVA de cualquier precio fácilmente con esta calculadora gratuita.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/iva.html">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Tarea <span>Clara</span></a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <span>/</span>
+        <span>Calculadora de IVA</span>
+      </nav>
+
+      <section class="tool-intro">
+        <span class="eyebrow">HERRAMIENTA GRATUITA</span>
+        <h1>Calculadora de IVA</h1>
+        <p>
+          Calcula cuánto IVA corresponde a un producto o servicio.
+          Añade el impuesto a un precio o descuéntalo para conocer
+          su importe antes de impuestos.
+        </p>
+      </section>
+
+      <section class="tool-card">
+        <div class="tool-card-header">
+          <h2>Calcula el IVA</h2>
+          <p>Selecciona la operación, introduce el precio y el tipo de IVA.</p>
+        </div>
+
+        <form id="iva-form" class="tool-form">
+
+          <div class="form-group">
+            <label for="iva-operation">Tipo de operación</label>
+            <select id="iva-operation" required>
+              <option value="add">Añadir IVA a un precio</option>
+              <option value="remove">Quitar IVA de un precio</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="iva-price">Precio (€)</label>
+            <input
+              type="number"
+              id="iva-price"
+              placeholder="Ej. 100"
+              min="0"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="iva-rate">Tipo de IVA</label>
+            <select id="iva-rate" required>
+              <option value="21">21 % (general)</option>
+              <option value="10">10 % (reducido)</option>
+              <option value="4">4 % (superreducido)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Calcular IVA
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+            Limpiar
+          </button>
+        </form>
+
+        <div id="iva-result" class="result-box" aria-live="polite" hidden>
+          <h3>Resultado</h3>
+
+          <div class="result-main">
+            <span id="iva-final-label">Precio con IVA</span>
+            <strong id="iva-final-price">0,00 €</strong>
+          </div>
+
+          <div class="result-details">
+            <div>
+              <span>Precio introducido</span>
+              <strong id="iva-original-price">0,00 €</strong>
+            </div>
+
+            <div>
+              <span>Tipo de IVA</span>
+              <strong id="iva-percentage">21 %</strong>
+            </div>
+
+            <div>
+              <span>Importe del IVA</span>
+              <strong id="iva-amount">0,00 €</strong>
+            </div>
+
+            <div>
+              <span id="iva-base-label">Precio sin IVA</span>
+              <strong id="iva-base-price">0,00 €</strong>
+            </div>
+          </div>
+
+          <button type="button" id="copy-iva-result" class="btn btn-secondary">
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-content">
+        <h2>¿Qué es el IVA?</h2>
+
+        <p>
+          El IVA (Impuesto sobre el Valor Añadido) es un impuesto indirecto
+          que se aplica a muchos productos y servicios. En España existen
+          distintos tipos impositivos según el producto o servicio.
+        </p>
+
+        <h3>Tipos de IVA habituales</h3>
+
+        <ul>
+          <li><strong>21 %:</strong> tipo general.</li>
+          <li><strong>10 %:</strong> tipo reducido.</li>
+          <li><strong>4 %:</strong> tipo superreducido.</li>
+        </ul>
+
+        <h3>¿Cómo se calcula el IVA?</h3>
+
+        <p>
+          Para añadir el IVA, multiplica el precio por el porcentaje
+          correspondiente y suma el resultado al precio inicial.
+        </p>
+
+        <div class="formula-box">
+          <strong>Para añadir IVA:</strong>
+          <p>Precio final = Precio sin IVA × (1 + IVA ÷ 100)</p>
+          <strong>Para quitar IVA:</strong>
+          <p>Precio sin IVA = Precio con IVA ÷ (1 + IVA ÷ 100)</p>
+        </div>
+
+        <h3>Ejemplo con un IVA del 21 %</h3>
+
+        <p>
+          Si un producto cuesta 100 € antes de impuestos, el IVA será de
+          21 € y el precio final será de 121 €.
+        </p>
+      </section>
+
+      <section class="related-tools">
+        <h2>Otras herramientas que pueden interesarte</h2>
+
+        <div class="related-links">
+          <a href="porcentajes.html">Calculadora de porcentajes</a>
+          <a href="descuentos.html">Calculadora de descuentos</a>
+          <a href="regla-de-tres.html">Regla de tres</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/iva.js"></script>
+
+</body>
+</html>
