@@ -944,3 +944,152 @@ button, input {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
+
+
+/* ==========================================
+   BANNER DE COOKIES
+   ========================================== */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 9999;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cookie-banner-content h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.cookie-banner-content p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.cookie-banner-content a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.cookie-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cookie-button {
+  flex: 1;
+  padding: 12px 18px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cookie-button:hover {
+  background: #334155;
+}
+
+.cookie-button:focus-visible,
+.cookie-settings-link:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+#cookiePreferences {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+#cookiePreferences[hidden] {
+  display: none;
+}
+
+#cookiePreferences h3 {
+  margin: 0 0 15px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.cookie-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.cookie-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+}
+
+#saveCookiePreferences {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cookie-settings-link {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 18px;
+    border-radius: 14px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .cookie-banner-content h2 {
+    font-size: 19px;
+  }
+
+  .cookie-banner-content p {
+    font-size: 13px;
+  }
+
+  .cookie-buttons {
+    flex-direction: column;
+  }
+
+  .cookie-button {
+    width: 100%;
+  }
+}
+
