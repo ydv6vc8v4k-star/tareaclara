@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convierte imágenes gratis entre JPG, PNG y WebP online. Cambia el formato de tus imágenes directamente desde el navegador.">
+  <meta name="robots" content="index, follow">
+  <title>Conversor de imágenes online gratis | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/convertir-imagenes.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> /
+      <a href="../index.html#herramientas">Herramientas</a> /
+      Conversor de imágenes
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Conversor de imágenes online</h1>
+      <p>Transforma tus imágenes entre JPG, PNG y WebP de forma rápida, gratuita y sin subir archivos a ningún servidor.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="image-converter-form">
+        <div class="form-group">
+          <label for="convert-image-file">Selecciona una imagen</label>
+          <input
+            type="file"
+            id="convert-image-file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+          >
+          <small>Formatos admitidos: JPG, PNG y WebP. Tamaño máximo: 15 MB.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="convert-image-format">Formato de destino</label>
+          <select id="convert-image-format">
+            <option value="image/webp">WebP</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="convert-image-quality">Calidad: <span id="convert-quality-value">90</span>%</label>
+          <input
+            type="range"
+            id="convert-image-quality"
+            min="10"
+            max="100"
+            value="90"
+            step="5"
+          >
+          <small>La calidad se aplica a JPG y WebP. PNG conserva una calidad sin pérdidas.</small>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Convertir imagen</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="image-converter-result" class="tool-result" hidden aria-live="polite">
+        <h2>Imagen convertida</h2>
+
+        <div class="image-compressor-preview">
+          <img id="converted-image-preview" alt="Vista previa de la imagen convertida">
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Formato original</span>
+            <strong id="source-image-format">-</strong>
+          </div>
+          <div class="result-item">
+            <span>Formato nuevo</span>
+            <strong id="target-image-format">-</strong>
+          </div>
+          <div class="result-item">
+            <span>Tamaño final</span>
+            <strong id="converted-image-size">-</strong>
+          </div>
+        </div>
+
+        <p id="image-converter-message"></p>
+
+        <button type="button" id="download-converted-image" class="btn btn-primary">
+          Descargar imagen
+        </button>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Cómo convertir imágenes?</h2>
+      <ol>
+        <li>Selecciona una imagen desde tu dispositivo.</li>
+        <li>Elige el formato al que quieres convertirla.</li>
+        <li>Ajusta la calidad si utilizas JPG o WebP.</li>
+        <li>Pulsa en convertir y descarga el resultado.</li>
+      </ol>
+      <p>El proceso se realiza en tu navegador. Tus imágenes no se envían a nuestros servidores.</p>
+      <p>Al convertir a JPG se sustituye la transparencia por un fondo blanco. Al convertir a WebP o JPG puede producirse pérdida de calidad.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="comprimir-imagenes.html">Compresor de imágenes</a>
+        <a href="generador-qr.html">Generador de códigos QR</a>
+        <a href="contrasenas.html">Generador de contraseñas</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/convertir-imagenes.js"></script>
+</body>
+</html>
