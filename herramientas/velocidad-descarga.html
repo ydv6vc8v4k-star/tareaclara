@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcula cuánto tardarás en descargar un archivo según su tamaño y tu velocidad de Internet. Herramienta gratuita y online.">
+  <meta name="robots" content="index, follow">
+  <title>Calculadora de tiempo de descarga | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/velocidad-descarga.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> /
+      <a href="../index.html#herramientas">Herramientas</a> /
+      Tiempo de descarga
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Calculadora de tiempo de descarga</h1>
+      <p>Calcula cuánto tardarás en descargar un archivo según su tamaño y la velocidad de tu conexión a Internet.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="download-form">
+        <div class="form-group">
+          <label for="file-size">Tamaño del archivo</label>
+          <input type="number" id="file-size" min="0.000001" step="any" placeholder="Ej. 10" required>
+        </div>
+
+        <div class="form-group">
+          <label for="file-unit">Unidad del archivo</label>
+          <select id="file-unit">
+            <option value="MB">Megabytes (MB)</option>
+            <option value="GB">Gigabytes (GB)</option>
+            <option value="KB">Kilobytes (KB)</option>
+            <option value="TB">Terabytes (TB)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="internet-speed">Velocidad de Internet</label>
+          <input type="number" id="internet-speed" min="0.000001" step="any" placeholder="Ej. 300" required>
+        </div>
+
+        <div class="form-group">
+          <label for="speed-unit">Unidad de velocidad</label>
+          <select id="speed-unit">
+            <option value="Mbps">Megabits por segundo (Mbps)</option>
+            <option value="Gbps">Gigabits por segundo (Gbps)</option>
+            <option value="Kbps">Kilobits por segundo (Kbps)</option>
+            <option value="MBps">Megabytes por segundo (MB/s)</option>
+          </select>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Calcular tiempo</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="download-result" class="tool-result" hidden aria-live="polite">
+        <h2>Tiempo estimado de descarga</h2>
+        <p id="download-time"></p>
+        <p id="download-details"></p>
+        <button type="button" id="download-copy" class="btn btn-secondary">Copiar resultado</button>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Cómo se calcula el tiempo de descarga?</h2>
+      <p>Para calcular el tiempo, convertimos el tamaño del archivo a bits y lo dividimos entre la velocidad de conexión expresada en bits por segundo.</p>
+      <p><strong>Fórmula:</strong> Tiempo (segundos) = Tamaño del archivo (bits) ÷ Velocidad (bits/segundo).</p>
+      <p>El resultado es una estimación teórica. Las descargas reales pueden tardar más debido a la calidad de la conexión, la saturación de la red y otros factores.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="conversor-unidades.html">Conversor de unidades</a>
+        <a href="consumo-electrico.html">Consumo eléctrico</a>
+        <a href="contador-texto.html">Contador de texto</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/velocidad-descarga.js"></script>
+</body>
+</html>
