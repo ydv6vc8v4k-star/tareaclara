@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Genera textos aleatorios, frases, nombres e ideas para tus proyectos. Herramienta gratuita y online.">
+  <meta name="robots" content="index, follow">
+  <title>Generador de textos aleatorios gratis | Tarea Clara</title>
+  <link rel="canonical" href="https://ydv6vc8v4k-star.github.io/tareaclara/herramientas/generador-textos.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Tarea<span>Clara</span></a>
+      <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#herramientas">Herramientas</a>
+        <a href="../index.html#guias">Guías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="tool-breadcrumb">
+      <a href="../index.html">Inicio</a> /
+      <a href="../index.html#herramientas">Herramientas</a> /
+      Generador de textos
+    </div>
+
+    <section class="tool-intro">
+      <span class="tool-tag">Herramienta gratuita</span>
+      <h1>Generador de textos aleatorios</h1>
+      <p>Genera frases, párrafos y textos de ejemplo en segundos para tus pruebas, proyectos y documentos.</p>
+    </section>
+
+    <section class="tool-card">
+      <form id="random-text-form">
+        <div class="form-group">
+          <label for="text-type">Tipo de texto</label>
+          <select id="text-type">
+            <option value="sentences">Frases aleatorias</option>
+            <option value="paragraphs">Párrafos de ejemplo</option>
+            <option value="words">Palabras aleatorias</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="text-quantity">Cantidad</label>
+          <input type="number" id="text-quantity" min="1" max="20" value="3" required>
+          <small>Puedes generar entre 1 y 20 elementos.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="text-language">Idioma</label>
+          <select id="text-language">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+          </select>
+        </div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary">Generar texto</button>
+          <button type="reset" class="btn btn-secondary">Restablecer</button>
+        </div>
+      </form>
+
+      <div id="random-text-result" class="tool-result" hidden aria-live="polite">
+        <h2>Texto generado</h2>
+        <div id="random-text-output" class="random-text-output"></div>
+        <div class="tool-actions">
+          <button type="button" id="random-text-copy" class="btn btn-primary">Copiar texto</button>
+          <button type="button" id="random-text-regenerate" class="btn btn-secondary">Generar otro</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-info">
+      <h2>¿Para qué sirve un generador de textos?</h2>
+      <p>Un generador de textos aleatorios permite obtener contenido de ejemplo para probar diseños, rellenar documentos, practicar idiomas o crear material provisional.</p>
+      <p>Los textos se generan automáticamente en tu navegador y no se envían a ningún servidor.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>También te puede interesar</h2>
+      <div class="tool-links">
+        <a href="contador-texto.html">Contador de texto</a>
+        <a href="contrasenas.html">Generador de contraseñas</a>
+        <a href="generador-qr.html">Generador de códigos QR</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
+      <div class="footer-links">
+        <a href="../index.html">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/generador-textos.js"></script>
+</body>
+</html>
