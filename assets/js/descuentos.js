@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const priceInput = document.getElementById("original-price");
   const discountInput = document.getElementById("discount-percent");
   const resultBox = document.getElementById("discount-result");
+  const errorMessage = document.getElementById("discount-error");
+  const exampleButton = document.getElementById("discount-example");
 
   const finalPriceElement = document.getElementById("final-price");
   const originalElement = document.getElementById("result-original");
@@ -21,27 +23,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let resultText = "";
 
+  function clearResult() {
+    resultBox.hidden = true;
+    errorMessage.hidden = true;
+    resultText = "";
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    clearResult();
 
     const price = Number(priceInput.value);
     const discount = Number(discountInput.value);
+    const priceCents = Math.round(price * 100);
 
     if (
       priceInput.value.trim() === "" ||
       discountInput.value.trim() === "" ||
       !Number.isFinite(price) ||
       !Number.isFinite(discount) ||
+      !Number.isSafeInteger(priceCents) ||
       price < 0 ||
       discount < 0 ||
       discount > 100
     ) {
-      alert("Introduce un precio válido y un descuento entre 0 y 100.");
+      errorMessage.textContent = "Introduce un precio válido y un descuento entre 0 y 100.";
+      errorMessage.hidden = false;
       return;
     }
 
-    const saved = price * (discount / 100);
-    const finalPrice = price - saved;
+    // Redondear el ahorro al céntimo y restarlo del precio original.
+    const discountUnits = BigInt(Math.round(discount * 100));
+    const savedCents = Number((BigInt(priceCents) * discountUnits + 5000n) / 10000n);
+    const saved = savedCents / 100;
+    const finalPrice = (priceCents - savedCents) / 100;
 
     finalPriceElement.textContent = euro.format(finalPrice);
     originalElement.textContent = euro.format(price);
@@ -59,9 +74,13 @@ document.addEventListener("DOMContentLoaded", () => {
     resultBox.hidden = false;
   });
 
-  form.addEventListener("reset", () => {
-    resultBox.hidden = true;
-    resultText = "";
+  form.addEventListener("reset", clearResult);
+  form.addEventListener("invalid", clearResult, true);
+
+  exampleButton.addEventListener("click", () => {
+    priceInput.value = "80";
+    discountInput.value = "25";
+    form.requestSubmit();
   });
 
   copyButton.addEventListener("click", async () => {

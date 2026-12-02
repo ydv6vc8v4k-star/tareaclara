@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const currentYear = new Date().getFullYear();
 
-  document.querySelectorAll("#currentYear, .current-year").forEach(element => {
+  document.querySelectorAll("#currentYear, #current-year, .current-year").forEach(element => {
     element.textContent = currentYear;
   });
 
@@ -380,9 +380,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // ENLACE PARA CAMBIAR PREFERENCIAS
   // ==========================================
 
-  const footerLinks = document.querySelector(
-    ".footer-links, .footer"
-  );
+  const footerLinks = document.querySelector(".footer-links")
+    || document.querySelector(".footer-bottom, .footer, .site-footer");
 
   const cookieSettings = document.createElement("button");
 

@@ -45,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
+  const minimumTemperature = { c: -273.15, f: -459.67, k: 0 };
   let lastResult = "";
 
   function populateUnits() {
@@ -107,15 +108,19 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (category === "temperature" && from === "k" && value < 0) {
-      alert("La temperatura en Kelvin no puede ser inferior a cero.");
+    if (category === "temperature" && value < minimumTemperature[from]) {
+      resultBox.hidden = true;
+      lastResult = "";
+      alert("La temperatura no puede ser inferior al cero absoluto.");
       return;
     }
 
     let result;
 
     if (category === "temperature") {
-      result = convertTemperature(value, from, to);
+      result = value === minimumTemperature[from]
+        ? minimumTemperature[to]
+        : convertTemperature(value, from, to);
     } else {
       const fromUnit = units[category].find(unit => unit.value === from);
       const toUnit = units[category].find(unit => unit.value === to);

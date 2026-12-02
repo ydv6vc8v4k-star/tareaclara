@@ -18,6 +18,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const ratioResult = document.getElementById("ratioResult");
   const ratioError = document.getElementById("ratioError");
   const copyRatioButton = document.getElementById("copyRatio");
+  const changeForm = document.getElementById("change-form");
+  const changeInitial = document.getElementById("change-initial");
+  const changeFinal = document.getElementById("change-final");
+  const changeBox = document.getElementById("change-result-box");
+  const changeDirection = document.getElementById("change-direction");
+  const changeResult = document.getElementById("change-result");
+  const changeOperation = document.getElementById("change-operation");
+  const changeError = document.getElementById("change-error");
+  const copyChange = document.getElementById("copy-change");
 
   const numberFormat = new Intl.NumberFormat("es-ES", {
     maximumFractionDigits: 8
@@ -99,6 +108,35 @@ document.addEventListener("DOMContentLoaded", () => {
     ratioResultBox.hidden = false;
   });
 
+  changeForm.addEventListener("submit", event => {
+    event.preventDefault();
+    clearError(changeError);
+    changeBox.hidden = true;
+
+    const initial = readNumber(changeInitial);
+    const final = readNumber(changeFinal);
+    if (initial === null || initial <= 0 || final === null) {
+      showError(changeError, "Introduce un valor inicial mayor que cero y un valor final válido.");
+      return;
+    }
+
+    const change = ((final - initial) / initial) * 100;
+    if (!Number.isFinite(change)) {
+      showError(changeError, "El resultado es demasiado grande para calcularlo.");
+      return;
+    }
+
+    changeDirection.textContent = change > 0 ? "Subida" : change < 0 ? "Bajada" : "Sin cambios";
+    changeResult.textContent = `${change > 0 ? "+" : ""}${numberFormat.format(change)} %`;
+    changeOperation.textContent = `De ${numberFormat.format(initial)} a ${numberFormat.format(final)}`;
+    changeBox.hidden = false;
+  });
+
+  changeForm.addEventListener("invalid", () => {
+    clearError(changeError);
+    changeBox.hidden = true;
+  }, true);
+
   // COPIAR RESULTADO
   async function copyText(text, button) {
     const originalText = button.textContent;
@@ -138,6 +176,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   copyRatioButton.addEventListener("click", () => {
     copyText(ratioResult.textContent, copyRatioButton);
+  });
+
+  copyChange.addEventListener("click", () => {
+    copyText(changeResult.textContent, copyChange);
   });
 
   // Permitir calcular pulsando Enter
