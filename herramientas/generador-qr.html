@@ -55,7 +55,7 @@
         <div class="form-group">
           <label for="qr-content">Texto o enlace</label>
           <textarea id="qr-content" rows="4" maxlength="2000" placeholder="Escribe aquí un enlace o cualquier texto..." required></textarea>
-          <small>Máximo 2.000 caracteres.</small>
+          <small>Hasta 2.000 caracteres. Con tildes o emojis pueden caber menos.</small>
         </div>
 
         <div class="form-group">
@@ -72,6 +72,8 @@
           <button type="reset" class="btn btn-secondary">Limpiar</button>
         </div>
       </form>
+
+      <p class="error-message" id="qr-error" role="alert" hidden></p>
 
       <div id="qr-result" class="qr-result" hidden>
         <h2>Tu código QR</h2>
