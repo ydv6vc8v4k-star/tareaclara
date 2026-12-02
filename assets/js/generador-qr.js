@@ -4,44 +4,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const contentInput = document.getElementById("qr-content");
   const sizeInput = document.getElementById("qr-size");
   const resultBox = document.getElementById("qr-result");
+  const errorMessage = document.getElementById("qr-error");
   const output = document.getElementById("qr-output");
   const downloadButton = document.getElementById("qr-download");
 
   if (!form) return;
 
-  let currentSize = 300;
+  function clearResult() {
+    resultBox.hidden = true;
+    output.replaceChildren();
+    errorMessage.hidden = true;
+  }
+
+  function showError(message) {
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+  }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    clearResult();
 
     const content = contentInput.value.trim();
-    currentSize = Number(sizeInput.value);
+    const size = Number(sizeInput.value);
 
     if (!content) {
-      alert("Escribe un texto o enlace para generar el código QR.");
+      showError("Escribe un texto o enlace para generar el código QR.");
       return;
     }
 
     if (typeof QRCode === "undefined") {
-      alert("No se ha podido cargar el generador QR. Comprueba tu conexión a Internet.");
+      showError("No se ha podido cargar el generador QR. Comprueba tu conexión a Internet.");
       return;
     }
 
-    output.innerHTML = "";
-
-    new QRCode(output, {
-      text: content,
-      width: currentSize,
-      height: currentSize,
-      colorDark: "#000000",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
+    try {
+      new QRCode(output, {
+        text: content,
+        width: size,
+        height: size,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } catch {
+      output.replaceChildren();
+      showError("No se pudo generar el código QR. Prueba con un texto o enlace más corto.");
+      return;
+    }
 
     resultBox.hidden = false;
   });
 
   downloadButton.addEventListener("click", () => {
+    if (resultBox.hidden) return;
     const canvas = output.querySelector("canvas");
     const image = output.querySelector("img");
 
@@ -67,8 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
     link.remove();
   });
 
-  form.addEventListener("reset", () => {
-    resultBox.hidden = true;
-    output.innerHTML = "";
-  });
+  form.addEventListener("reset", clearResult);
+  form.addEventListener("invalid", clearResult, true);
 });

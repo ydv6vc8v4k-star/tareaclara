@@ -24,7 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
 
     const [year, month, day] = parts;
-    const date = new Date(Date.UTC(year, month - 1, day));
+    const date = new Date(0);
+    date.setUTCFullYear(year, month - 1, day);
 
     if (
       date.getUTCFullYear() !== year ||

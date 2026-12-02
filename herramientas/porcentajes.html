@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Calculadora de porcentajes online gratis | Tarea Clara</title>
-  <meta name="description" content="Calcula porcentajes de cualquier cantidad gratis. Averigua qué porcentaje representa una cifra y resuelve tus cálculos fácilmente.">
+  <meta name="description" content="Calcula un porcentaje de una cantidad, qué porcentaje representa una cifra o cuánto ha subido o bajado un valor. Gratis y con ejemplos.">
   <meta name="theme-color" content="#0b1120">
   <meta name="robots" content="index, follow">
 
@@ -52,7 +52,7 @@
     <section class="tool-intro">
       <span class="eyebrow">CALCULADORA ONLINE GRATUITA</span>
       <h1>Calculadora de <span>porcentajes</span></h1>
-      <p>Calcula porcentajes de cualquier cantidad en segundos. Introduce los valores y obtén el resultado al instante.</p>
+      <p>Calcula una parte de un total, compara dos cantidades o averigua cuánto ha subido o bajado un valor.</p>
     </section>
 
     <section class="calculator-card">
@@ -108,6 +108,33 @@
       <p class="error-message" id="ratioError" role="alert" hidden></p>
     </section>
 
+    <section class="calculator-card secondary-calculator" id="variacion-porcentual">
+      <h2>¿Qué porcentaje ha subido o bajado un valor?</h2>
+      <p class="calculator-description">Introduce un valor inicial mayor que cero y el valor final. Por ejemplo, pasar de 80 a 100 es una subida del 25 %.</p>
+
+      <form id="change-form">
+        <div class="calculator-fields">
+          <label>
+            Valor inicial
+            <input type="number" id="change-initial" step="any" placeholder="Ej. 80" required>
+          </label>
+          <label>
+            Valor final
+            <input type="number" id="change-final" step="any" placeholder="Ej. 100" required>
+          </label>
+        </div>
+        <button type="submit" class="primary-button calculate-button">Calcular variación</button>
+      </form>
+
+      <div class="result-box" id="change-result-box" aria-live="polite" hidden>
+        <span id="change-direction">Variación</span>
+        <strong id="change-result"></strong>
+        <p id="change-operation"></p>
+        <button type="button" class="copy-button" id="copy-change">Copiar resultado</button>
+      </div>
+      <p class="error-message" id="change-error" role="alert" hidden></p>
+    </section>
+
     <section class="info-content">
       <h2>¿Cómo se calcula un porcentaje?</h2>
       <p>Un porcentaje representa una parte de cada cien. Se utiliza habitualmente para calcular descuentos, impuestos, proporciones y variaciones de cantidades.</p>
@@ -116,7 +143,14 @@
       <div class="formula-box">Resultado = (Porcentaje × Cantidad) ÷ 100</div>
 
       <h3>Ejemplo práctico</h3>
-      <p>Si quieres saber cuánto es el 25% de 200 euros, multiplica 25 por 200 y divide el resultado entre 100. El resultado es 50 euros.</p>
+      <p>El 25 % de 200 € son 50 €. Para comprobarlo, multiplica 25 por 200 y divide el resultado entre 100.</p>
+
+      <h3>Cómo saber qué porcentaje representa una cantidad</h3>
+      <p>Divide la parte entre el total y multiplica por 100. Por ejemplo, 30 de 120 es un 25 % porque (30 ÷ 120) × 100 = 25.</p>
+
+      <h3>Cómo calcular una subida o una bajada</h3>
+      <p>Resta el valor inicial al final, divide por el valor inicial y multiplica por 100. Si un precio pasa de 100 € a 80 €, baja un 20 %. Si luego vuelve de 80 € a 100 €, sube un 25 % porque el punto de partida ha cambiado.</p>
+      <p>Para saber cuánto pagas al aplicar una rebaja a un precio, usa la <a href="descuentos.html">calculadora de descuentos</a>.</p>
 
       <h3>¿Para qué sirve esta calculadora?</h3>
       <ul>
