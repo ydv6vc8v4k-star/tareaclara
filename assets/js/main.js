@@ -1,3 +1,4 @@
+const tareaclaraBasePath = new URL("../../", document.currentScript.src).pathname;
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -107,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gtag("config", GA_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_path: "/tareaclara/",
+      cookie_path: tareaclaraBasePath,
       cookie_expires: 15552000,
       cookie_update: false
     });
@@ -288,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
           Puedes aceptar, rechazar o configurar las cookies
           analíticas.
           Consulta nuestra
-          <a href="/tareaclara/cookies.html">
+          <a href="${tareaclaraBasePath}cookies.html">
             política de cookies
           </a>.
         </p>
