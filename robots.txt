@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://ydv6vc8v4k-star.github.io/tareaclara/sitemap.xml
+Sitemap: https://tareaclara.es/sitemap-tareaclara.xml
