@@ -25,16 +25,18 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Generador de contraseñas seguras","item":"https://tareaclara.es/herramientas/contrasenas.html"}]}</script>
 </head>
 
 
 <body>
 
-  <header class="site-header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="site-header">
     <div class="container">
       <a href="/" class="logo">Tarea <span>Clara</span></a>
 
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -42,7 +44,8 @@
     </div>
   </header>
 
-  <main class="tool-page">
+  <main class="tool-page" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="container">
 
       <nav class="breadcrumb" aria-label="Migas de pan">
@@ -178,6 +181,12 @@
           a un servidor.
         </p>
       </section>
+      <section class="tool-info practical-example">
+        <h2>Prepara una contraseña para una cuenta nueva</h2>
+        <p>Selecciona 20 caracteres y los grupos permitidos por el servicio. Si el sitio no acepta símbolos, desmárcalos y aumenta la longitud. La contraseña se genera localmente mediante el generador criptográfico del navegador.</p>
+        <p><strong>Ten en cuenta:</strong> No reutilices el resultado ni lo envíes por chat. La indicación de fortaleza estima la combinación de longitud y alfabeto; no comprueba filtraciones ni protege una cuenta que no usa autenticación adicional. <a href="../guias/contrasenas-seguras.html">Guía para proteger tus cuentas</a>.</p>
+      </section>
+
 
       <section class="related-tools">
         <h2>Otras herramientas que pueden interesarte</h2>
@@ -197,7 +206,8 @@
       <p>© <span id="current-year"></span> Tarea Clara. Herramientas gratuitas para tu día a día.</p>
       <a href="/">Volver al inicio</a>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/contrasenas.js"></script>

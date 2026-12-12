@@ -24,16 +24,18 @@
 
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de porcentajes","item":"https://tareaclara.es/herramientas/porcentajes.html"}]}</script>
 </head>
 
 <body>
-  <header class="header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="header">
     <div class="container nav-container">
       <a href="/" class="logo">
         <span class="logo-icon">T</span>
         <span>Tarea<span class="logo-highlight">Clara</span></span>
       </a>
-      <nav class="navigation">
+      <nav class="navigation" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas" class="active">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -42,7 +44,8 @@
     </div>
   </header>
 
-  <main class="tool-page container">
+  <main class="tool-page container" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="breadcrumbs">
       <a href="/">Inicio</a> /
       <a href="/#herramientas">Herramientas</a> /
@@ -160,6 +163,12 @@
         <li>Calcular proporciones en compras y gastos.</li>
       </ul>
     </section>
+      <section class="tool-info practical-example">
+        <h2>Compara dos ofertas o dos periodos</h2>
+        <p>Una tienda pasa de 80 a 68 €: introduce 80 como valor inicial y 68 como final; la variación es −15 %. Si vuelves de 68 a 80, la subida es aproximadamente 17,65 %, no 15 %. El denominador es siempre el valor inicial.</p>
+        <p><strong>Ten en cuenta:</strong> Si una encuesta cambia del 40 % al 50 %, son 10 puntos porcentuales y un aumento relativo del 25 %. No uses ambos conceptos como sinónimos.</p>
+      </section>
+
 
     <section class="related-tools">
       <h2>También te puede interesar</h2>
@@ -176,7 +185,8 @@
       <span>© <span id="currentYear"></span> Tarea Clara.</span>
       <a href="/">Volver al inicio</a>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/porcentajes.js"></script>

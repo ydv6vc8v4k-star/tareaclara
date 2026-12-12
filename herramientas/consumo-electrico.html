@@ -25,13 +25,15 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de consumo eléctrico","item":"https://tareaclara.es/herramientas/consumo-electrico.html"}]}</script>
 </head>
 
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="/">Tarea<span>Clara</span></a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -39,7 +41,8 @@
     </div>
   </header>
 
-  <main class="container tool-page">
+  <main class="container tool-page" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="tool-breadcrumb">
       <a href="/">Inicio</a> /
       <a href="/#herramientas">Herramientas</a> /
@@ -132,6 +135,12 @@
 
       <p>Los resultados son orientativos. No incluyen impuestos, potencia contratada, posibles tramos horarios ni otros conceptos de la factura.</p>
     </section>
+      <section class="tool-info practical-example">
+        <h2>Compara dos escenarios de consumo</h2>
+        <p>Una lámpara de 12 W, encendida 5 horas durante 30 días, consume 1,8 kWh. A 0,25 €/kWh cuesta 0,45 € al mes. Si la dejas 10 horas, duplica ambos resultados.</p>
+        <p><strong>Ten en cuenta:</strong> En equipos con termostato o modos variables, la potencia nominal no es el consumo medio real. Introduce una estimación medida si dispones de ella. El cálculo anual supone 12 meses iguales; no incluye costes fijos de factura.</p>
+      </section>
+
 
     <section class="related-tools">
       <h2>También te puede interesar</h2>
@@ -150,7 +159,8 @@
         <a href="/">Inicio</a>
       </div>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/consumo-electrico.js"></script>

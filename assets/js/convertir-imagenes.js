@@ -17,12 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const MAX_SIZE = 15 * 1024 * 1024;
   const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
+  let job = 0;
   let convertedBlob = null;
   let previewUrl = null;
   let downloadUrl = null;
   let downloadName = "imagen-convertida";
 
   function revokeUrls() {
+    job++;
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
 
@@ -58,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   qualityInput.addEventListener("input", () => {
+    revokeUrls();
+    result.hidden = true;
     qualityValue.textContent = qualityInput.value;
   });
 
@@ -67,6 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   formatInput.addEventListener("change", () => {
+    revokeUrls();
+    result.hidden = true;
     const isPng = formatInput.value === "image/png";
     qualityInput.disabled = isPng;
     qualityInput.style.opacity = isPng ? "0.5" : "1";
@@ -103,13 +109,19 @@ document.addEventListener("DOMContentLoaded", () => {
     revokeUrls();
     result.hidden = true;
 
+    const currentJob = job;
     const imageUrl = URL.createObjectURL(file);
     const image = new Image();
 
     image.onload = () => {
       URL.revokeObjectURL(imageUrl);
+      if (currentJob !== job) return;
 
       try {
+        if (image.naturalWidth * image.naturalHeight > 24000000 || Math.max(image.naturalWidth, image.naturalHeight) > 8192) {
+          showError("La imagen supera el límite de 24 megapíxeles u 8192 píxeles por lado.");
+          return;
+        }
         const canvas = document.createElement("canvas");
         canvas.width = image.naturalWidth;
         canvas.height = image.naturalHeight;
@@ -130,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
         context.drawImage(image, 0, 0);
 
         canvas.toBlob((blob) => {
+          if (currentJob !== job) return;
           if (!blob) {
             showError("No se pudo generar la imagen. Prueba con otro archivo.");
             return;
@@ -180,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     image.onerror = () => {
       URL.revokeObjectURL(imageUrl);
+      if (currentJob !== job) return;
       showError("No se ha podido abrir la imagen. Comprueba que el archivo sea válido.");
     };
 

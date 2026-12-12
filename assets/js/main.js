@@ -46,19 +46,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (searchInput && toolCards.length > 0) {
 
+    const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
     searchInput.addEventListener("input", () => {
 
-      const searchTerm = searchInput.value
-        .trim()
-        .toLocaleLowerCase("es");
+      const searchTerm = normalize(searchInput.value.trim());
 
       let visibleCards = 0;
 
       toolCards.forEach(card => {
 
-        const searchableText = (
-          card.dataset.search + " " + card.textContent
-        ).toLocaleLowerCase("es");
+        const searchableText = normalize(card.dataset.search + " " + card.textContent);
 
         const matches = searchableText.includes(searchTerm);
 
@@ -70,10 +67,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
+      document.querySelectorAll(".tool-group-heading").forEach(heading => {
+        let next = heading.nextElementSibling;
+        let any = false;
+        while (next && !next.classList.contains("tool-group-heading")) {
+          any ||= !next.hidden;
+          next = next.nextElementSibling;
+        }
+        heading.hidden = !any;
+      });
       if (emptyMessage) {
         emptyMessage.hidden = visibleCards !== 0;
       }
 
+    });
+    document.querySelectorAll('.category-card[href^="#"]').forEach(link => {
+      link.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input"));
+      });
     });
 
   }

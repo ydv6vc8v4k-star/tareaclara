@@ -29,6 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let resultText = "";
 
+  function utcDate(year, month, day) {
+    const date = new Date(0);
+    date.setUTCFullYear(year, month, day);
+    return date;
+  }
+
   function parseDate(value) {
     const parts = value.split("-").map(Number);
 
@@ -37,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const [year, month, day] = parts;
-    const date = new Date(Date.UTC(year, month - 1, day));
+    const date = utcDate(year, month - 1, day);
 
     if (
       date.getUTCFullYear() !== year ||
@@ -59,13 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const targetYear = year + Math.floor(targetMonthIndex / 12);
     const targetMonth = ((targetMonthIndex % 12) + 12) % 12;
 
-    const lastDay = new Date(
-      Date.UTC(targetYear, targetMonth + 1, 0)
-    ).getUTCDate();
+    const lastDay = utcDate(targetYear, targetMonth + 1, 0).getUTCDate();
 
-    return new Date(
-      Date.UTC(targetYear, targetMonth, Math.min(day, lastDay))
-    );
+    return utcDate(targetYear, targetMonth, Math.min(day, lastDay));
   }
 
   function formatDate(date) {
@@ -114,16 +116,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const isLeapBirthday = birthMonth === 1 && birthDay === 29;
 
       if (isLeapBirthday) {
-        const lastFebruaryDay = new Date(
-          Date.UTC(year, 2, 0)
-        ).getUTCDate();
+        const lastFebruaryDay = utcDate(year, 2, 0).getUTCDate();
 
-        return new Date(
-          Date.UTC(year, 1, Math.min(birthDay, lastFebruaryDay))
-        );
+        return utcDate(year, 1, Math.min(birthDay, lastFebruaryDay));
       }
 
-      return new Date(Date.UTC(year, birthMonth, birthDay));
+      return utcDate(year, birthMonth, birthDay);
     }
 
     let next = birthdayForYear(currentYear);

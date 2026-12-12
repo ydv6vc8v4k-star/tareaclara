@@ -34,12 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (typeof QRCode === "undefined") {
-      showError("No se ha podido cargar el generador QR. Comprueba tu conexión a Internet.");
+      showError("No se ha podido cargar el generador QR. Recarga la página e inténtalo de nuevo.");
       return;
     }
 
     try {
-      new QRCode(output, {
+      const qr = new QRCode(output, {
         text: content,
         width: size,
         height: size,
@@ -47,6 +47,24 @@ document.addEventListener("DOMContentLoaded", () => {
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
+      // Dibujar módulos enteros y el margen de cuatro módulos del estándar QR.
+      const matrix = qr._oQRCode;
+      const count = matrix.getModuleCount();
+      const scale = Math.max(1, Math.floor(size / (count + 8)));
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = (count + 8) * scale;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "Código QR generado");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#000";
+      for (let row = 0; row < count; row++) {
+        for (let col = 0; col < count; col++) {
+          if (matrix.isDark(row, col)) ctx.fillRect((col + 4) * scale, (row + 4) * scale, scale, scale);
+        }
+      }
+      output.replaceChildren(canvas);
     } catch {
       output.replaceChildren();
       showError("No se pudo generar el código QR. Prueba con un texto o enlace más corto.");

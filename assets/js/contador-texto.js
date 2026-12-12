@@ -22,8 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ? trimmedText.split(/\s+/u).length
       : 0;
 
-    const characters = text.length;
-    const charactersWithoutSpaces = text.replace(/\s/gu, "").length;
+    const characters = [...text].length;
+    const charactersWithoutSpaces = [...text.replace(/\s/gu, "")].length;
 
     const sentences = trimmedText
       ? (trimmedText.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/gu) || [])

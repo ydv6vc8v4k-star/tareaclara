@@ -25,13 +25,15 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Conversor de unidades","item":"https://tareaclara.es/herramientas/conversor-unidades.html"}]}</script>
 </head>
 
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="/">Tarea<span>Clara</span></a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -39,7 +41,8 @@
     </div>
   </header>
 
-  <main class="container tool-page">
+  <main class="container tool-page" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="tool-breadcrumb">
       <a href="/">Inicio</a> /
       <a href="/#herramientas">Herramientas</a> /
@@ -102,6 +105,12 @@
       </ul>
       <p>Introduce una cantidad, selecciona las unidades de origen y destino y pulsa convertir.</p>
     </section>
+      <section class="tool-info practical-example">
+        <h2>Evita errores al convertir medidas</h2>
+        <p>Una estantería de 36 pulgadas mide 91,44 cm; selecciona longitud, pulgadas y centímetros. Para 2 galones de agua selecciona volumen: son aproximadamente 7,5708 litros, usando el galón estadounidense.</p>
+        <p><strong>Ten en cuenta:</strong> La temperatura no se convierte con un factor fijo: 0 °C equivale a 32 °F, no a 0 °F. Los valores por debajo del cero absoluto se rechazan. Un litro no equivale a un kilogramo para cualquier sustancia.</p>
+      </section>
+
 
     <section class="related-tools">
       <h2>También te puede interesar</h2>
@@ -120,7 +129,8 @@
         <a href="/">Inicio</a>
       </div>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/conversor-unidades.js"></script>

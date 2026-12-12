@@ -150,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   lengthInput.addEventListener("input", () => {
     lengthValue.textContent = lengthInput.value;
+    resetStrength();
   });
 
   [

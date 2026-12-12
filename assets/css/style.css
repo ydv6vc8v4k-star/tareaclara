@@ -28,7 +28,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: system-ui, sans-serif;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -70,7 +70,7 @@ button, input {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -.8px;
@@ -154,7 +154,7 @@ button, input {
 }
 
 .hero h1 {
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(42px, 5vw, 65px);
   line-height: 1.12;
   letter-spacing: -3px;
@@ -224,7 +224,7 @@ button, input {
 }
 
 .hero-stats strong {
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 23px;
   color: var(--text);
 }
@@ -279,7 +279,7 @@ button, input {
 
 .visual-price {
   display: block;
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 48px;
   margin: 8px 0 25px;
 }
@@ -405,7 +405,7 @@ button, input {
 }
 
 .section-heading h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(27px, 3vw, 36px);
   letter-spacing: -1.3px;
   line-height: 1.25;
@@ -469,8 +469,8 @@ button, input {
 .pink { background: rgba(255,122,174,.15); color: #ff91bb; }
 .yellow { background: rgba(255,213,94,.15); color: #ffd55e; }
 
-.tool-card h3 {
-  font-family: 'Manrope', sans-serif;
+.tool-card h4 {
+  font-family: system-ui, sans-serif;
   font-size: 15px;
   margin-bottom: 8px;
 }
@@ -571,7 +571,7 @@ button, input {
   min-height: 170px;
   display: grid;
   place-items: center;
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: 3px;
@@ -601,7 +601,7 @@ button, input {
 }
 
 .guide-content h3 {
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 17px;
   margin: 12px 0;
   line-height: 1.4;
@@ -636,7 +636,7 @@ button, input {
 }
 
 .final-cta h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(23px, 3vw, 33px);
   letter-spacing: -1px;
 }
@@ -842,7 +842,7 @@ button, input {
     min-height: 230px;
   }
 
-  .tool-card h3 {
+  .tool-card h4 {
     font-size: 13px;
   }
 
@@ -1096,3 +1096,13 @@ button, input {
   }
 }
 
+
+/* Navigation and accessibility */
+.skip-link {position:fixed;top:8px;left:8px;transform:translateY(-160%);z-index:2000;background:#63e6be;color:#0b1120;padding:12px;border-radius:8px;font-weight:700;}
+.skip-link:focus {transform:none;}
+.tool-group-heading {grid-column:1/-1;margin-top:1rem;scroll-margin-top:1rem;}
+.site-policy-links {display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:12px 16px;}
+.site-policy-links a,.practical-example a,.useful-paths a,.tool-info p a {text-decoration:underline;color:var(--primary);}
+.useful-paths ul {padding-left:1.4em;margin:1em 0;}
+.practical-example {margin-top:24px;}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;animation:none!important;}}

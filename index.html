@@ -26,14 +26,15 @@
 
 <body>
 
-  <header class="header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="header">
     <div class="container nav-container">
       <a href="/" class="logo">
         <span class="logo-icon">T</span>
         <span>Tarea<span class="logo-highlight">Clara</span></span>
       </a>
 
-      <nav class="navigation">
+      <nav class="navigation" aria-label="Navegación principal">
         <a href="/" class="active">Inicio</a>
         <a href="#herramientas">Herramientas</a>
         <a href="#categorias">Categorías</a>
@@ -44,14 +45,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido-principal">
 
     <section class="hero">
       <div class="hero-content">
         <span class="eyebrow">SIMPLIFICA TU DÍA A DÍA</span>
 
-        <h1>Todo lo que necesitas.<br>
-          <span>Más fácil y rápido.</span>
+        <h1>Calcula, convierte y resuelve<br>
+          <span>tareas concretas.</span>
         </h1>
 
         <p>
@@ -74,8 +75,8 @@
             <span>Gratis</span>
           </div>
           <div>
-            <strong>24/7</strong>
-            <span>Disponible</span>
+            <strong>Sin cuenta</strong>
+            <span>Para usar las herramientas</span>
           </div>
         </div>
       </div>
@@ -113,7 +114,7 @@
         <input
           type="search"
           id="globalSearch"
-          placeholder="¿Qué necesitas hacer? Busca una herramienta..."
+          placeholder="Ej. IVA, imágenes, fechas…"
           aria-label="Buscar herramientas"
         >
         <span class="search-shortcut">BUSCAR</span>
@@ -132,120 +133,120 @@
 
       <div class="tool-grid" id="toolGrid">
 
-        <!-- CALCULADORAS -->
+        <h3 class="tool-group-heading" id="calculadoras">Calculadoras</h3>
 
         <a href="herramientas/porcentajes.html" class="tool-card" data-search="porcentaje porcentajes calculadora matematicas">
           <div class="tool-icon purple">%</div>
-          <h3>Calculadora de porcentajes</h3>
+          <h4>Calculadora de porcentajes</h4>
           <p>Calcula porcentajes de forma rápida y sencilla.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/descuentos.html" class="tool-card" data-search="descuentos rebajas precio ofertas">
           <div class="tool-icon orange">%</div>
-          <h3>Calculadora de descuentos</h3>
+          <h4>Calculadora de descuentos</h4>
           <p>Descubre cuánto pagarás después de una rebaja.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/iva.html" class="tool-card" data-search="iva impuestos calculadora precio">
           <div class="tool-icon blue">€</div>
-          <h3>Calculadora de IVA</h3>
+          <h4>Calculadora de IVA</h4>
           <p>Añade o elimina el IVA de cualquier cantidad.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/regla-de-tres.html" class="tool-card" data-search="regla de tres proporcionalidad matematicas">
           <div class="tool-icon green">÷</div>
-          <h3>Regla de tres</h3>
+          <h4>Regla de tres</h4>
           <p>Resuelve operaciones de proporcionalidad.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/edad.html" class="tool-card" data-search="calculadora edad nacimiento años meses dias">
           <div class="tool-icon blue">◷</div>
-          <h3>Calculadora de edad</h3>
+          <h4>Calculadora de edad</h4>
           <p>Calcula tu edad exacta en años, meses y días.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/dias-entre-fechas.html" class="tool-card" data-search="dias fechas calendario tiempo diferencia">
           <div class="tool-icon orange">▦</div>
-          <h3>Días entre fechas</h3>
+          <h4>Días entre fechas</h4>
           <p>Calcula cuántos días hay entre dos fechas.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/consumo-electrico.html" class="tool-card" data-search="consumo electrico electricidad luz kwh factura precio energia">
           <div class="tool-icon yellow">⚡</div>
-          <h3>Calculadora de consumo eléctrico</h3>
+          <h4>Calculadora de consumo eléctrico</h4>
           <p>Calcula el gasto eléctrico y su coste aproximado.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/velocidad-descarga.html" class="tool-card" data-search="velocidad descarga internet mbps mb s tiempo archivo">
           <div class="tool-icon purple">⇩</div>
-          <h3>Calculadora de velocidad de descarga</h3>
+          <h4>Calculadora de velocidad de descarga</h4>
           <p>Estima cuánto tardarás en descargar un archivo.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
-        <!-- TEXTO Y SEGURIDAD -->
+        <h3 class="tool-group-heading" id="texto-seguridad">Texto y seguridad</h3>
 
         <a href="herramientas/contador-texto.html" class="tool-card" data-search="contador palabras caracteres texto frases letras">
           <div class="tool-icon pink">Aa</div>
-          <h3>Contador de texto</h3>
+          <h4>Contador de texto</h4>
           <p>Cuenta palabras, caracteres y frases.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/contrasenas.html" class="tool-card" data-search="generador contraseñas seguridad password claves">
           <div class="tool-icon yellow">✳</div>
-          <h3>Generador de contraseñas</h3>
+          <h4>Generador de contraseñas</h4>
           <p>Crea contraseñas seguras y personalizadas.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/generador-textos.html" class="tool-card" data-search="generador textos palabras frases parrafos contenido escribir">
           <div class="tool-icon green">✎</div>
-          <h3>Generador de textos</h3>
+          <h4>Generador de textos</h4>
           <p>Genera palabras, frases y párrafos de ejemplo.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
-        <!-- CONVERSORES E IMÁGENES -->
+        <h3 class="tool-group-heading" id="conversores">Conversores, imágenes y QR</h3>
 
         <a href="herramientas/conversor-unidades.html" class="tool-card" data-search="conversor unidades longitud peso temperatura volumen medidas">
           <div class="tool-icon blue">⇄</div>
-          <h3>Conversor de unidades</h3>
+          <h4>Conversor de unidades</h4>
           <p>Convierte medidas de longitud, peso, volumen y temperatura.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/generador-qr.html" class="tool-card" data-search="generador codigo qr crear qr enlace url texto">
           <div class="tool-icon purple">▦</div>
-          <h3>Generador de códigos QR</h3>
+          <h4>Generador de códigos QR</h4>
           <p>Crea códigos QR a partir de enlaces o textos.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/comprimir-imagenes.html" class="tool-card" data-search="comprimir imagenes fotos reducir tamaño peso jpg png webp">
           <div class="tool-icon orange">▧</div>
-          <h3>Compresor de imágenes</h3>
+          <h4>Compresor de imágenes</h4>
           <p>Reduce el peso de tus imágenes fácilmente.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
         <a href="herramientas/convertir-imagenes.html" class="tool-card" data-search="convertir imagenes fotos jpg png webp formatos">
           <div class="tool-icon pink">⇆</div>
-          <h3>Conversor de imágenes</h3>
+          <h4>Conversor de imágenes</h4>
           <p>Cambia tus imágenes entre JPG, PNG y WebP.</p>
           <span class="tool-link">Utilizar herramienta →</span>
         </a>
 
       </div>
 
-      <p class="empty-message" id="emptyMessage" hidden>
+      <p class="empty-message" id="emptyMessage" role="status" hidden>
         No hemos encontrado herramientas con esa búsqueda.
       </p>
     </section>
@@ -261,21 +262,21 @@
         </div>
 
         <div class="category-grid">
-          <a href="#herramientas" class="category-card">
+          <a href="#calculadoras" class="category-card">
             <span>🧮</span>
             <div><h3>Calculadoras</h3><p>Operaciones y cálculos</p></div>
             <b>→</b>
           </a>
 
-          <a href="herramientas/conversor-unidades.html" class="category-card">
+          <a href="#conversores" class="category-card">
             <span>🔄</span>
             <div><h3>Conversores</h3><p>Formatos y unidades</p></div>
             <b>→</b>
           </a>
 
-          <a href="herramientas/generador-textos.html" class="category-card">
+          <a href="#texto-seguridad" class="category-card">
             <span>✨</span>
-            <div><h3>Generadores</h3><p>Crea contenido fácilmente</p></div>
+            <div><h3>Texto y seguridad</h3><p>Palabras, contraseñas y textos de prueba</p></div>
             <b>→</b>
           </a>
 
@@ -330,6 +331,7 @@
       </div>
     </section>
 
+    <section class="section container useful-paths"><h2>Resuelve una tarea de principio a fin</h2><p>Elige la herramienta por lo que necesitas comprobar, no solo por su nombre.</p><ul><li><a href="herramientas/descuentos.html">Comparar el precio de una oferta</a> y después <a href="herramientas/iva.html">desglosar el IVA</a>.</li><li><a href="guias/comprimir-imagenes.html">Elegir el formato de una foto</a>, <a href="herramientas/comprimir-imagenes.html">comprimirla</a> y revisar el resultado antes de enviarla.</li><li><a href="guias/contrasenas-seguras.html">Proteger una cuenta nueva</a> y <a href="herramientas/contrasenas.html">generar una contraseña única</a>.</li></ul><p>Los cálculos y archivos se procesan en tu navegador. Consulta los ejemplos y límites de cada herramienta antes de usar el resultado.</p></section>
     <section class="final-cta container">
       <div>
         <span class="eyebrow">MENOS COMPLICACIONES</span>

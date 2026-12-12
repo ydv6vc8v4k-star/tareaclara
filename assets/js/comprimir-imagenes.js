@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
+  let job = 0;
   let compressedBlob = null;
   let previewUrl = null;
   let downloadName = "imagen-comprimida.webp";
@@ -31,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function clearResult() {
+    job++;
     resultBox.hidden = true;
     compressedBlob = null;
 
@@ -42,13 +44,21 @@ document.addEventListener("DOMContentLoaded", () => {
     preview.removeAttribute("src");
   }
 
+  function syncQuality() {
+    qualityInput.disabled = formatInput.value === "image/png";
+    qualityValue.textContent = qualityInput.value;
+  }
+  formatInput.addEventListener("change", () => {clearResult();syncQuality();});
+  syncQuality();
   qualityInput.addEventListener("input", () => {
+    clearResult();
     qualityValue.textContent = qualityInput.value;
   });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    clearResult();
     const file = fileInput.files[0];
 
     if (!file) {
@@ -73,6 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clearResult();
 
+    const currentJob = job;
+    const outputFormat = formatInput.value;
+    const quality = Number(qualityInput.value) / 100;
     const reader = new FileReader();
 
     reader.onerror = () => {
@@ -80,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     reader.onload = () => {
+      if (currentJob !== job) return;
       const image = new Image();
 
       image.onerror = () => {
@@ -87,6 +101,11 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       image.onload = () => {
+        if (currentJob !== job) return;
+        if (image.naturalWidth * image.naturalHeight > 24000000 || Math.max(image.naturalWidth, image.naturalHeight) > 8192) {
+          alert("La imagen supera el límite de 24 megapíxeles u 8192 píxeles por lado.");
+          return;
+        }
         const canvas = document.createElement("canvas");
         canvas.width = image.naturalWidth;
         canvas.height = image.naturalHeight;
@@ -99,18 +118,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Añade un fondo blanco al convertir imágenes transparentes a JPG.
-        if (formatInput.value === "image/jpeg") {
+        if (outputFormat === "image/jpeg") {
           context.fillStyle = "#ffffff";
           context.fillRect(0, 0, canvas.width, canvas.height);
         }
 
         context.drawImage(image, 0, 0);
 
-        const quality = Number(qualityInput.value) / 100;
-        const outputFormat = formatInput.value;
 
         canvas.toBlob((blob) => {
-          if (!blob) {
+          if (currentJob !== job) return;
+          if (!blob || blob.type !== outputFormat) {
             alert("No se ha podido comprimir la imagen.");
             return;
           }
@@ -168,9 +186,10 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
+  fileInput.addEventListener("change", clearResult);
   form.addEventListener("reset", () => {
     clearResult();
-    qualityValue.textContent = "75";
+    setTimeout(syncQuality, 0);
   });
 
   window.addEventListener("pagehide", clearResult);

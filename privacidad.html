@@ -30,10 +30,11 @@
 
 <body>
 
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">Tarea<span>Clara</span></a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Navegación principal">
       <a href="/">Inicio</a>
       <a href="/#herramientas">Herramientas</a>
       <a href="/#guias">Guías</a>
@@ -41,7 +42,7 @@
   </div>
 </header>
 
-<main class="container tool-page">
+<main class="container tool-page" id="contenido-principal">
 
   <div class="tool-breadcrumb">
     <a href="/">Inicio</a> / Política de privacidad
@@ -100,9 +101,7 @@
         herramientas de medición.
       </li>
       <li>
-        <strong>Datos de contacto:</strong> nombre, dirección
-        de correo electrónico y contenido del mensaje,
-        si se habilita un sistema de contacto.
+        <strong>Incidencias públicas:</strong> si decides publicar un error o sugerencia en GitHub, tu usuario y el mensaje serán visibles públicamente según las condiciones de esa plataforma. No usamos un formulario propio.
       </li>
       <li>
         <strong>Datos relacionados con publicidad:</strong>
@@ -115,23 +114,9 @@
     <h2>3. Datos introducidos en las herramientas</h2>
 
     <p>
-      Las herramientas de Tarea Clara están diseñadas para
-      realizar operaciones directamente desde el navegador
-      del usuario siempre que su funcionamiento lo permita.
+      Las calculadoras, el texto, las contraseñas, los códigos QR y las imágenes se procesan localmente mediante JavaScript. El sitio no incorpora un servicio de subida de estos archivos o datos de los campos. Las descargas se generan en el navegador.
     </p>
-
-    <p>
-      Por ejemplo, los valores introducidos en calculadoras
-      y determinados archivos procesados por las herramientas
-      pueden gestionarse localmente en el dispositivo.
-    </p>
-
-    <p>
-      No obstante, el comportamiento puede variar según
-      la herramienta y los servicios técnicos utilizados.
-      Por ello, no debe interpretarse esta información
-      como una garantía de que ningún dato pueda transmitirse
-      a terceros en todos los casos.
+    <p>Este funcionamiento no impide que el alojamiento reciba datos técnicos de las solicitudes ni que Google Analytics reciba información sobre visitas si lo autorizas.
     </p>
 
     <p>
@@ -201,8 +186,9 @@
       </li>
       <li>
         <strong>Google Analytics:</strong> herramienta de medición
-        estadística, si se configura y activa.
+        estadística que se carga cuando se acepta la analítica.
       </li>
+      <li><strong>GitHub Issues:</strong> canal externo de incidencias públicas. Consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a> antes de usarlo.</li>
       <li>
         <strong>Google AdSense:</strong> servicio publicitario,
         si se incorpora y se aprueba su utilización.

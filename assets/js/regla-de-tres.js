@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (a === 0 || (typeInput.value === "inverse" && c === 0)) {
+    if ((typeInput.value === "direct" && a === 0) || (typeInput.value === "inverse" && c === 0)) {
       alert("No se puede dividir entre cero. Revisa los valores.");
       return;
     }

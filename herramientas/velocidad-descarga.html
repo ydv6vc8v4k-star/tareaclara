@@ -25,13 +25,15 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de tiempo de descarga","item":"https://tareaclara.es/herramientas/velocidad-descarga.html"}]}</script>
 </head>
 
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="/">Tarea<span>Clara</span></a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -39,7 +41,8 @@
     </div>
   </header>
 
-  <main class="container tool-page">
+  <main class="container tool-page" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="tool-breadcrumb">
       <a href="/">Inicio</a> /
       <a href="/#herramientas">Herramientas</a> /
@@ -104,6 +107,12 @@
       <p><strong>Fórmula:</strong> Tiempo (segundos) = Tamaño del archivo (bits) ÷ Velocidad (bits/segundo).</p>
       <p>El resultado es una estimación teórica. Las descargas reales pueden tardar más debido a la calidad de la conexión, la saturación de la red y otros factores.</p>
     </section>
+      <section class="tool-info practical-example">
+        <h2>Calcula cuándo estará listo un archivo</h2>
+        <p>Para 1 GB a 50 Mbps, la herramienta estima 160 segundos, es decir, 2 minutos y 40 segundos. Si tu navegador indica 5 MB/s, selecciona MB/s: el tiempo teórico será 200 segundos.</p>
+        <p><strong>Ten en cuenta:</strong> Los tamaños son decimales (1 GB = 1000 MB). Una conexión anunciada a 300 Mbps no garantiza ese rendimiento: prueba con la velocidad de descarga efectiva.</p>
+      </section>
+
 
     <section class="related-tools">
       <h2>También te puede interesar</h2>
@@ -122,7 +131,8 @@
         <a href="/">Inicio</a>
       </div>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/velocidad-descarga.js"></script>

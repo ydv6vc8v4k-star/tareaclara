@@ -25,15 +25,17 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tareaclara.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://tareaclara.es/#herramientas"},{"@type":"ListItem","position":3,"name":"Compresor de imágenes online","item":"https://tareaclara.es/herramientas/comprimir-imagenes.html"}]}</script>
 </head>
 
 
 
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+<header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="/">Tarea<span>Clara</span></a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/#herramientas">Herramientas</a>
         <a href="/#guias">Guías</a>
@@ -41,7 +43,8 @@
     </div>
   </header>
 
-  <main class="container tool-page">
+  <main class="container tool-page" id="contenido-principal">
+    <noscript><p class="tool-info">Para utilizar la herramienta, activa JavaScript en tu navegador. Las instrucciones y ejemplos siguen disponibles más abajo.</p></noscript>
     <div class="tool-breadcrumb">
       <a href="/">Inicio</a> /
       <a href="/#herramientas">Herramientas</a> /
@@ -137,6 +140,13 @@
       <p>El procesamiento se realiza en tu navegador. La imagen no se envía a nuestros servidores.</p>
       <p>La compresión puede aumentar el tamaño de algunas imágenes, especialmente si ya están optimizadas. Comprueba el resultado antes de utilizarlo.</p>
     </section>
+      <section class="tool-info practical-example">
+        <h2>Encuentra una copia que cumpla el límite de subida</h2>
+        <p>Si un formulario pide menos de 500 KB, selecciona tu foto original, prueba WebP o JPG al 75 % y compara el tamaño que aparece. Si no entra, reduce la calidad gradualmente y revisa detalles como texto y rostros.</p>
+        <p><strong>Límites de archivo:</strong> 15 MB, 24 megapíxeles y 8192 píxeles por lado.</p>
+        <p><strong>Ten en cuenta:</strong> No hay un tamaño final garantizado. PNG ignora el control de calidad; el resultado puede pesar más. Conserva el original: los archivos animados pueden quedar como una sola imagen y los metadatos no se conservan. <a href="../guias/comprimir-imagenes.html">Cómo elegir formato y calidad</a>.</p>
+      </section>
+
 
     <section class="related-tools">
       <h2>También te puede interesar</h2>
@@ -155,7 +165,8 @@
         <a href="/">Inicio</a>
       </div>
     </div>
-  </footer>
+    <nav class="site-policy-links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a href="/contacto.html">Contacto</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+</footer>
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/comprimir-imagenes.js"></script>
