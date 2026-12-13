@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Calculadora de descuentos y comparación de ofertas | Tarea Clara</title>
-  <meta name="description" content="Calcula descuentos fácilmente. Descubre cuánto ahorras y cuál es el precio final de cualquier producto con nuestra calculadora gratuita.">
+  <meta name="description" content="Calcula el precio final con descuentos sucesivos, compara ofertas con envío y comprueba cuánto ahorras con ejemplos en euros.">
   <meta name="theme-color" content="#0b1120">
   <meta name="robots" content="index, follow">
 
@@ -149,7 +149,17 @@
       </section>
 
       <section class="tool-card" id="comparar-ofertas"><div class="tool-card-header"><h2>Compara dos ofertas con gastos de envío</h2><p>Introduce el importe original de cada compra, su rebaja y el envío total. La comparación se hace por el importe que realmente pagarías, no por el descuento anunciado.</p></div><form id="offer-form" class="tool-form"><div class="offer-grid"><fieldset class="offer-panel"><legend>Oferta A</legend><label for="offer-a-price">Precio original (€)</label><input id="offer-a-price" type="number" min="0" max="100000000" step="0.01" value="100" required><label for="offer-a-discount">Descuento (%)</label><input id="offer-a-discount" type="number" min="0" max="100" step="0.01" value="25" required><label for="offer-a-shipping">Envío total (€)</label><input id="offer-a-shipping" type="number" min="0" max="100000000" step="0.01" value="6" required></fieldset><fieldset class="offer-panel"><legend>Oferta B</legend><label for="offer-b-price">Precio original (€)</label><input id="offer-b-price" type="number" min="0" max="100000000" step="0.01" value="90" required><label for="offer-b-discount">Descuento (%)</label><input id="offer-b-discount" type="number" min="0" max="100" step="0.01" value="15" required><label for="offer-b-shipping">Envío total (€)</label><input id="offer-b-shipping" type="number" min="0" max="100000000" step="0.01" value="0" required></fieldset></div><button type="submit" class="btn btn-primary">Comparar ofertas</button><button type="reset" class="btn btn-secondary">Restablecer ejemplo</button></form><div id="offer-result" class="result-box" aria-live="polite" hidden><h3 id="offer-verdict"></h3><div class="result-details"><div><span>Total oferta A</span><strong id="offer-a-total"></strong></div><div><span>Total oferta B</span><strong id="offer-b-total"></strong></div><div><span>Diferencia</span><strong id="offer-difference"></strong></div></div></div><p>Ejemplo: 100 € con 25 % de descuento y 6 € de envío cuesta 81 €. Una oferta de 90 € con 15 % y envío gratuito cuesta 76,50 €: ahorras 4,50 € al elegir B.</p><p>Compara productos equivalentes y entrega en las mismas condiciones. Introduce precios con los impuestos que realmente pagarás.</p></section>
-      <section class="tool-content">
+      <section class="tool-card" id="descuentos-sucesivos">
+  <div class="tool-card-header"><h2>Calculadora de dos descuentos sucesivos</h2><p>Si una tienda aplica una rebaja y, después, un cupón sobre el precio ya rebajado, los porcentajes no se suman.</p></div>
+  <form id="stack-form" class="tool-form"><div class="offer-grid"><fieldset class="offer-panel"><legend>Precio y descuentos</legend>
+  <label for="stack-price">Precio original (€)</label><input id="stack-price" type="number" min="0" max="100000000" step="0.01" value="100" required>
+  <label for="stack-first">Primer descuento (%)</label><input id="stack-first" type="number" min="0" max="100" step="0.01" value="20" required>
+  <label for="stack-second">Segundo descuento (%)</label><input id="stack-second" type="number" min="0" max="100" step="0.01" value="10" required>
+  </fieldset></div><button type="submit" class="btn btn-primary">Calcular descuentos sucesivos</button><button type="reset" class="btn btn-secondary">Restablecer ejemplo</button></form>
+  <div id="stack-result" class="result-box" aria-live="polite" hidden><h3>Precio final: <span id="stack-total"></span></h3><div class="result-details"><div><span>Tras la primera rebaja</span><strong id="stack-intermediate"></strong></div><div><span>Ahorro total</span><strong id="stack-saved"></strong></div><div><span>Descuento equivalente real</span><strong id="stack-effective"></strong></div></div></div>
+  <p>Ejemplo: 100 € con un 20 % de rebaja pasan a 80 €. Otro 10 % de 80 € son 8 €, así que pagas 72 €. El descuento total es 28 %, no 30 %.</p><p>Se redondea el ahorro de cada etapa al céntimo. Si el descuento se aplica sobre el precio original, existen exclusiones o el cupón tiene un tope, el resultado puede ser distinto. Consulta las condiciones de tu oferta.</p>
+</section>
+<section class="tool-content">
         <h2>¿Cómo se calcula un descuento?</h2>
 
         <p>

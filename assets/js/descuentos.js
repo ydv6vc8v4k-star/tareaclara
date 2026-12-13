@@ -105,3 +105,16 @@ document.addEventListener("DOMContentLoaded", ()=>{
  form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const a=total("a"),b=total("b");const diff=a>b?a-b:b-a;get("offer-a-total").textContent=fmt.format(Number(a)/100);get("offer-b-total").textContent=fmt.format(Number(b)/100);get("offer-difference").textContent=fmt.format(Number(diff)/100);get("offer-verdict").textContent=a===b?"Las dos ofertas cuestan lo mismo.":"La oferta "+(a<b?"A":"B")+" sale más barata.";result.hidden=false;});
  ["input","reset","invalid"].forEach(e=>form.addEventListener(e,()=>result.hidden=true,true));
 });
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const form=document.getElementById("stack-form");if(!form)return;
+ const get=id=>document.getElementById(id),result=get("stack-result"),fmt=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}),percent=new Intl.NumberFormat("es-ES",{style:"percent",maximumFractionDigits:2});
+ const units=id=>BigInt(Math.round(Number(get(id).value)*100));
+ const discounted=(value,rate)=>value-(value*rate+5000n)/10000n;
+ form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;
+ const base=units("stack-price"),first=discounted(base,units("stack-first")),total=discounted(first,units("stack-second")),saved=base-total;
+ get("stack-intermediate").textContent=fmt.format(Number(first)/100);get("stack-total").textContent=fmt.format(Number(total)/100);get("stack-saved").textContent=fmt.format(Number(saved)/100);
+ get("stack-effective").textContent=base===0n?"No aplicable":percent.format(Number(saved)/Number(base));result.hidden=false;
+ });
+ for(const event of ["input","reset","invalid"])form.addEventListener(event,()=>result.hidden=true,true);
+});
