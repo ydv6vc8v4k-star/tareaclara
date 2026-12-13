@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Calculadora de descuentos online gratis | Tarea Clara</title>
+  <title>Calculadora de descuentos y comparación de ofertas | Tarea Clara</title>
   <meta name="description" content="Calcula descuentos fácilmente. Descubre cuánto ahorras y cuál es el precio final de cualquier producto con nuestra calculadora gratuita.">
   <meta name="theme-color" content="#0b1120">
   <meta name="robots" content="index, follow">
@@ -148,6 +148,7 @@
         </div>
       </section>
 
+      <section class="tool-card" id="comparar-ofertas"><div class="tool-card-header"><h2>Compara dos ofertas con gastos de envío</h2><p>Introduce el importe original de cada compra, su rebaja y el envío total. La comparación se hace por el importe que realmente pagarías, no por el descuento anunciado.</p></div><form id="offer-form" class="tool-form"><div class="offer-grid"><fieldset class="offer-panel"><legend>Oferta A</legend><label for="offer-a-price">Precio original (€)</label><input id="offer-a-price" type="number" min="0" max="100000000" step="0.01" value="100" required><label for="offer-a-discount">Descuento (%)</label><input id="offer-a-discount" type="number" min="0" max="100" step="0.01" value="25" required><label for="offer-a-shipping">Envío total (€)</label><input id="offer-a-shipping" type="number" min="0" max="100000000" step="0.01" value="6" required></fieldset><fieldset class="offer-panel"><legend>Oferta B</legend><label for="offer-b-price">Precio original (€)</label><input id="offer-b-price" type="number" min="0" max="100000000" step="0.01" value="90" required><label for="offer-b-discount">Descuento (%)</label><input id="offer-b-discount" type="number" min="0" max="100" step="0.01" value="15" required><label for="offer-b-shipping">Envío total (€)</label><input id="offer-b-shipping" type="number" min="0" max="100000000" step="0.01" value="0" required></fieldset></div><button type="submit" class="btn btn-primary">Comparar ofertas</button><button type="reset" class="btn btn-secondary">Restablecer ejemplo</button></form><div id="offer-result" class="result-box" aria-live="polite" hidden><h3 id="offer-verdict"></h3><div class="result-details"><div><span>Total oferta A</span><strong id="offer-a-total"></strong></div><div><span>Total oferta B</span><strong id="offer-b-total"></strong></div><div><span>Diferencia</span><strong id="offer-difference"></strong></div></div></div><p>Ejemplo: 100 € con 25 % de descuento y 6 € de envío cuesta 81 €. Una oferta de 90 € con 15 % y envío gratuito cuesta 76,50 €: ahorras 4,50 € al elegir B.</p><p>Compara productos equivalentes y entrega en las mismas condiciones. Introduce precios con los impuestos que realmente pagarás.</p></section>
       <section class="tool-content">
         <h2>¿Cómo se calcula un descuento?</h2>
 
@@ -185,7 +186,7 @@
       <section class="tool-info practical-example">
         <h2>Cuando una tienda anuncia dos rebajas</h2>
         <p>Un abrigo de 120 € con un 20 % de rebaja cuesta 96 €. Si después se aplica un 10 % adicional sobre esos 96 €, termina en 86,40 €: el descuento total es 28 %, no 30 %. Haz dos cálculos consecutivos.</p>
-        <p><strong>Ten en cuenta:</strong> Compara el precio final con gastos de envío y cupones, que no se incluyen automáticamente. Un porcentaje alto no garantiza la mejor oferta.</p>
+        <p><strong>Ten en cuenta:</strong> El cálculo simple no incluye gastos de envío. Usa el comparador de ofertas de arriba para incorporarlos. Un porcentaje alto no garantiza la mejor oferta.</p>
       </section>
 
 

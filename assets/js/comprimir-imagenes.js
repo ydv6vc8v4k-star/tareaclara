@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const qualityInput = document.getElementById("image-quality");
   const qualityValue = document.getElementById("quality-value");
   const formatInput = document.getElementById("image-format");
+  const maxSideInput = document.getElementById("image-max-side");
+  const dimensions = document.getElementById("image-dimensions");
 
   const resultBox = document.getElementById("image-compressor-result");
   const preview = document.getElementById("compressed-image-preview");
@@ -50,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   formatInput.addEventListener("change", () => {clearResult();syncQuality();});
   syncQuality();
+  maxSideInput.addEventListener("change",clearResult);
   qualityInput.addEventListener("input", () => {
     clearResult();
     qualityValue.textContent = qualityInput.value;
@@ -86,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentJob = job;
     const outputFormat = formatInput.value;
     const quality = Number(qualityInput.value) / 100;
+    const maxSide=Number(maxSideInput.value);
     const reader = new FileReader();
 
     reader.onerror = () => {
@@ -107,8 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
         const canvas = document.createElement("canvas");
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
+        const scale=maxSide>0?Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight)):1;
+        canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
 
         const context = canvas.getContext("2d");
 
@@ -123,7 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
           context.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        context.drawImage(image, 0, 0);
+        context.imageSmoothingQuality="high";
+        context.drawImage(image,0,0,canvas.width,canvas.height);
 
 
         canvas.toBlob((blob) => {
@@ -137,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           previewUrl = URL.createObjectURL(blob);
           preview.src = previewUrl;
+          dimensions.textContent=`Dimensiones: ${image.naturalWidth} × ${image.naturalHeight} → ${canvas.width} × ${canvas.height} px`;
 
           originalSizeOutput.textContent = formatSize(file.size);
           compressedSizeOutput.textContent = formatSize(blob.size);

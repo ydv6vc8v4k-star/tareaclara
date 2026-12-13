@@ -74,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     resultBox.hidden = false;
   });
 
+  form.addEventListener("input", clearResult);
   form.addEventListener("reset", clearResult);
   form.addEventListener("invalid", clearResult, true);
 
@@ -96,4 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("No se ha podido copiar el resultado.");
     }
   });
+});
+
+document.addEventListener("DOMContentLoaded", ()=>{
+ const form=document.getElementById("offer-form");if(!form)return;const result=document.getElementById("offer-result");const get=id=>document.getElementById(id);const fmt=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+ function total(k){const price=BigInt(Math.round(Number(get("offer-"+k+"-price").value)*100));const discount=BigInt(Math.round(Number(get("offer-"+k+"-discount").value)*100));const shipping=BigInt(Math.round(Number(get("offer-"+k+"-shipping").value)*100));return price-(price*discount+5000n)/10000n+shipping;}
+ form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const a=total("a"),b=total("b");const diff=a>b?a-b:b-a;get("offer-a-total").textContent=fmt.format(Number(a)/100);get("offer-b-total").textContent=fmt.format(Number(b)/100);get("offer-difference").textContent=fmt.format(Number(diff)/100);get("offer-verdict").textContent=a===b?"Las dos ofertas cuestan lo mismo.":"La oferta "+(a<b?"A":"B")+" sale más barata.";result.hidden=false;});
+ ["input","reset","invalid"].forEach(e=>form.addEventListener(e,()=>result.hidden=true,true));
 });

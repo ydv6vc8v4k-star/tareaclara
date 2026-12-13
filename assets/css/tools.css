@@ -317,3 +317,5 @@
     flex-direction: column;
   }
 }
+
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.offer-panel{min-width:0;border:1px solid #475569;border-radius:12px;padding:12px;display:grid;gap:.5rem}.offer-panel input{min-width:0;width:100%;padding:.65rem;border:1px solid #536078;border-radius:8px;background:#111b2d;color:#f5f7fb}.offer-panel legend{font-weight:700}.offer-panel label{color:#cbd5e1}@media(max-width:600px){.offer-grid{grid-template-columns:minmax(0,1fr)}}
